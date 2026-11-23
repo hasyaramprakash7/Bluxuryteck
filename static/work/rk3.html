@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>STUDIO A — BLuxury Tech Portfolio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Barlow:wght@300;400;500;600&display=swap" />
+  <link rel="stylesheet" href="tw.css" />
+  <link rel="stylesheet" href="site-kit.css" />
+  <style>
+    html, body { background:#000; color:#fff; font-family:'Barlow', sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+    .font-heading { font-family:'Instrument Serif', serif; font-style:italic; }
+    .font-body { font-family:'Barlow', sans-serif; }
+
+    .liquid-glass{ background:rgba(255,255,255,0.01); background-blend-mode:luminosity; backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px); box-shadow:inset 0 1px 1px rgba(255,255,255,0.1); position:relative; overflow:hidden; }
+    .liquid-glass::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1.4px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.15) 80%, rgba(255,255,255,0.45) 100%);
+      -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor;
+      mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite:exclude; pointer-events:none;
+    }
+    .liquid-glass-strong{ background:rgba(255,255,255,0.01); background-blend-mode:luminosity; backdrop-filter:blur(50px); -webkit-backdrop-filter:blur(50px); box-shadow:4px 4px 4px rgba(0,0,0,0.05), inset 0 1px 1px rgba(255,255,255,0.15); position:relative; overflow:hidden; }
+    .liquid-glass-strong::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1.4px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.5) 0%, rgba(255,255,255,0.2) 20%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.2) 80%, rgba(255,255,255,0.5) 100%);
+      -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor;
+      mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); mask-composite:exclude; pointer-events:none;
+    }
+
+    /* framer-motion "fadeUp" preset, as plain CSS */
+    @keyframes fadeUp { from{ filter:blur(10px); opacity:0; transform:translateY(20px); } to{ filter:blur(0); opacity:1; transform:none; } }
+    .fade-up{ opacity:0; animation:fadeUp .8s cubic-bezier(0,0,.58,1) both; }
+    /* BlurText words */
+    @keyframes blurWord { from{ filter:blur(10px); opacity:0; transform:translateY(50px); } to{ filter:blur(0); opacity:1; transform:none; } }
+    .blur-word{ display:inline-block; margin-right:.28em; opacity:0; filter:blur(10px); transform:translateY(50px); }
+    .in-view .blur-word{ animation:blurWord .7s cubic-bezier(0,0,.58,1) both; }
+    @media (prefers-reduced-motion:reduce){ .fade-up,.in-view .blur-word{ animation:none; opacity:1; filter:none; transform:none; } }
+    svg.st{ fill:none; stroke:currentColor; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+</head>
+<body data-num="05" data-title="STUDIO A" data-accent="#0B6E3C">
+
+  <!-- NAVBAR (fixed over both sections) -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-8 lg:px-16">
+    <div class="flex items-center justify-between">
+      <a href="#" aria-label="Home" class="liquid-glass flex h-12 w-12 items-center justify-center rounded-full">
+        <span class="font-heading text-2xl text-white">a</span>
+      </a>
+      <div class="hidden md:flex liquid-glass rounded-full px-1.5 py-1.5 items-center">
+        <a href="#work" class="font-body px-3 py-2 text-sm font-medium text-white/90 transition-colors hover:text-white">Work</a>
+        <a href="#studio" class="font-body px-3 py-2 text-sm font-medium text-white/90 transition-colors hover:text-white">Studio</a>
+        <a href="#services" class="font-body px-3 py-2 text-sm font-medium text-white/90 transition-colors hover:text-white">Services</a>
+        <a href="#journal" class="font-body px-3 py-2 text-sm font-medium text-white/90 transition-colors hover:text-white">Journal</a>
+        <a href="#contact" class="font-body px-3 py-2 text-sm font-medium text-white/90 transition-colors hover:text-white">Contact</a>
+        <a href="#contact" class="ml-1.5 flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-sm font-medium text-black transition-opacity hover:opacity-90">
+          Start a Project
+          <svg viewBox="0 0 24 24" stroke-width="2" class="st w-3.5 h-3.5" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <div class="h-12 w-12" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- SECTION 1 — HERO -->
+  <section class="relative h-screen overflow-hidden bg-black">
+    <video data-fading class="absolute left-1/2 top-0 -translate-x-1/2 object-cover object-top z-0" style="width:120%;height:120%;opacity:0"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260619_191346_9d19d66e-86a4-47f7-8dc6-712c1788c3b2.mp4"
+      autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+
+    <div class="relative z-10 flex flex-col h-full">
+      <main class="flex-1 flex flex-col items-center justify-center pt-24 px-4 text-center">
+        <div class="fade-up liquid-glass rounded-full inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5" style="animation-delay:.4s">
+          <span class="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold text-black">New</span>
+          <span class="text-xs text-white/85 font-body">Booking Q3 2026 engagements — limited capacity</span>
+        </div>
+
+        <div class="mt-6 max-w-3xl">
+          <div data-blur-text="Crafted Digital Experiences Built to Outlast Trends"
+               class="text-6xl md:text-7xl lg:text-[5.5rem] font-heading italic text-white leading-[0.8] tracking-[-4px]"
+               style="display:flex;flex-wrap:wrap;justify-content:center;row-gap:.1em"></div>
+        </div>
+
+        <p class="fade-up mt-4 max-w-2xl text-sm md:text-base text-white font-body font-light leading-tight" style="animation-delay:.8s">
+          We are a small studio of designers and engineers shaping
+          brand-defining websites for ambitious companies. Precise typography,
+          cinematic motion, and code you can be proud of.
+        </p>
+
+        <div class="fade-up mt-6 flex items-center gap-6" style="animation-delay:1.1s">
+          <a href="#contact" class="liquid-glass-strong rounded-full px-5 py-2.5 inline-flex items-center gap-2 text-sm font-medium text-white">
+            Start a Project
+            <svg viewBox="0 0 24 24" stroke-width="2" class="st w-3.5 h-3.5" aria-hidden="true"><path d="M7 17L17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+          <a href="#work" class="inline-flex items-center gap-2 text-sm font-medium text-white/90 hover:text-white transition-colors">
+            <svg viewBox="0 0 24 24" fill="currentColor" class="w-3.5 h-3.5" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            Watch Showreel
+          </a>
+        </div>
+
+        <div class="fade-up mt-8 flex flex-wrap justify-center gap-4" style="animation-delay:1.3s">
+          <div class="liquid-glass p-5 w-[220px] rounded-[1.25rem] text-left">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" class="st w-5 h-5 text-white/85" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <p class="text-4xl font-heading italic tracking-[-1px] leading-none mt-4">6 Weeks</p>
+            <p class="mt-2 text-xs text-white/70 font-body font-light leading-snug">Average End-to-End Launch Time</p>
+          </div>
+          <div class="liquid-glass p-5 w-[220px] rounded-[1.25rem] text-left">
+            <svg viewBox="0 0 24 24" stroke-width="1.5" class="st w-5 h-5 text-white/85" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c-2.5 3-3.5 6-3.5 9s1 6 3.5 9"/><path d="M12 3c2.5 3 3.5 6 3.5 9s-1 6-3.5 9"/></svg>
+            <p class="text-4xl font-heading italic tracking-[-1px] leading-none mt-4">140+</p>
+            <p class="mt-2 text-xs text-white/70 font-body font-light leading-snug">Brands Shipped Across Four Continents</p>
+          </div>
+        </div>
+
+        <div class="fade-up mt-10 flex flex-col items-center gap-4 pb-8" style="animation-delay:1.4s">
+          <div class="liquid-glass rounded-full px-5 py-2">
+            <span class="text-[11px] text-white/80 font-body">Trusted by founders, operators, and creative directors worldwide</span>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-12 md:gap-16">
+            <span class="font-heading italic text-2xl md:text-3xl tracking-tight text-white/85">Aeon</span>
+            <span class="font-heading italic text-2xl md:text-3xl tracking-tight text-white/85">Vela</span>
+            <span class="font-heading italic text-2xl md:text-3xl tracking-tight text-white/85">Apex</span>
+            <span class="font-heading italic text-2xl md:text-3xl tracking-tight text-white/85">Orbit</span>
+            <span class="font-heading italic text-2xl md:text-3xl tracking-tight text-white/85">Zeno</span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <!-- SECTION 2 — CAPABILITIES -->
+  <section id="services" class="relative min-h-screen overflow-hidden bg-black">
+    <video data-fading class="absolute inset-0 w-full h-full object-cover z-0" style="opacity:0"
+      src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260622_093722_ccfc7ebf-182f-419f-8a62-2dc02db7dd9d.mp4"
+      autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+
+    <div class="relative z-10 px-8 md:px-16 lg:px-20 pt-24 pb-10 flex flex-col min-h-screen">
+      <div class="mb-auto">
+        <p class="text-sm font-body text-white/80 mb-6">// Capabilities</p>
+        <h2 class="font-heading italic text-6xl md:text-7xl lg:text-[6rem] leading-[0.9] tracking-[-3px]">Studio craft,<br />end to end</h2>
+      </div>
+
+      <div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="liquid-glass rounded-[1.25rem] p-6 min-h-[360px] flex flex-col">
+          <div class="flex items-start justify-between gap-4">
+            <div class="liquid-glass h-11 w-11 rounded-[0.75rem] flex items-center justify-center flex-shrink-0">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white/85" aria-hidden="true"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+            </div>
+            <div class="flex flex-wrap justify-end gap-1.5">
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Brand Systems</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Art Direction</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Visual Identity</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Motion</span>
+            </div>
+          </div>
+          <div class="flex-1"></div>
+          <div>
+            <h3 class="font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none">Design</h3>
+            <p class="mt-3 text-sm text-white/90 font-body font-light leading-snug max-w-[32ch]">We shape identities and interfaces that feel unmistakably yours — typographic systems, component libraries, and art-directed pages that scale without losing soul.</p>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-[1.25rem] p-6 min-h-[360px] flex flex-col">
+          <div class="flex items-start justify-between gap-4">
+            <div class="liquid-glass h-11 w-11 rounded-[0.75rem] flex items-center justify-center flex-shrink-0">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white/85" aria-hidden="true"><path d="M18 4l2 4h-3l-2-4h-2l2 4h-3l-2-4H8l2 4H7L5 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V4h-4z"/></svg>
+            </div>
+            <div class="flex flex-wrap justify-end gap-1.5">
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">React</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Next.js</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Headless CMS</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Edge-Ready</span>
+            </div>
+          </div>
+          <div class="flex-1"></div>
+          <div>
+            <h3 class="font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none">Engineering</h3>
+            <p class="mt-3 text-sm text-white/90 font-body font-light leading-snug max-w-[32ch]">Production-grade front-ends built on modern stacks. Performant, accessible, and instrumented — with code your team will enjoy extending long after launch.</p>
+          </div>
+        </div>
+
+        <div class="liquid-glass rounded-[1.25rem] p-6 min-h-[360px] flex flex-col">
+          <div class="flex items-start justify-between gap-4">
+            <div class="liquid-glass h-11 w-11 rounded-[0.75rem] flex items-center justify-center flex-shrink-0">
+              <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 text-white/85" aria-hidden="true"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+            </div>
+            <div class="flex flex-wrap justify-end gap-1.5">
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">SEO</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Analytics</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">A/B Testing</span>
+              <span class="liquid-glass rounded-full px-3 py-1 text-[11px] text-white/90 font-body whitespace-nowrap">Retention</span>
+            </div>
+          </div>
+          <div class="flex-1"></div>
+          <div>
+            <h3 class="font-heading italic text-3xl md:text-4xl tracking-[-1px] leading-none">Growth</h3>
+            <p class="mt-3 text-sm text-white/90 font-body font-light leading-snug max-w-[32ch]">Launch is the starting line. We partner with your team on conversion, content, and iteration loops that turn a beautiful site into a compounding asset.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FULL SITE ================= -->
+  <div class="sk" id="site">
+    <style>
+      .sk{--sk-bg:#000;--sk-bg-2:#070707;--sk-fg:#fff;--sk-mut:rgba(255,255,255,.66);--sk-line:rgba(255,255,255,.12);
+          --sk-card:rgba(255,255,255,.02);--sk-accent:#fff;--sk-accent-ink:#000;--sk-radius:20px;
+          --sk-font:'Barlow',sans-serif;--sk-font-head:'Instrument Serif',serif;--sk-head-weight:400;--sk-head-track:-1.5px}
+      .sk h2,.sk h3{font-style:italic}
+      .sk .sk-h2{font-size:clamp(2.6rem,6vw,5rem);line-height:.92}
+      .sk .sk-eyebrow{font-family:'Barlow',sans-serif;letter-spacing:.02em;text-transform:none;font-weight:400;color:rgba(255,255,255,.8);font-size:.9rem}
+      .sk .sk-btn{border-radius:999px}
+      .sk .sk-step::before{color:#fff;opacity:.7}
+      .sa-work{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+      .sa-proj{display:block;border-radius:22px;overflow:hidden;position:relative;border:1px solid var(--sk-line)}
+      .sa-proj .img{aspect-ratio:16/10;background-size:cover;background-position:center top;transition:transform 1.2s cubic-bezier(.16,1,.3,1)}
+      .sa-proj:hover .img{transform:scale(1.04)}
+      .sa-proj .cap{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:20px 22px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85));position:absolute;left:0;right:0;bottom:0}
+      .sa-proj .cap h3{font-family:'Instrument Serif',serif;font-style:italic;font-size:2rem;letter-spacing:-1px;line-height:1}
+      .sa-proj .cap span{font-size:.85rem;color:var(--sk-mut);text-align:right}
+      .sa-big{font-family:'Instrument Serif',serif;font-style:italic;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.1;letter-spacing:-1px;max-width:980px}
+      .sa-team{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+      .sa-team .face{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;font-family:'Instrument Serif',serif;font-style:italic;font-size:3.4rem;margin-bottom:14px}
+      .sa-team b{display:block;font-weight:500}.sa-team span{color:var(--sk-mut);font-size:.9rem}
+      .sa-form{display:grid;gap:14px}
+      .sa-form input,.sa-form select,.sa-form textarea{width:100%;padding:14px 18px;border-radius:16px;border:1px solid var(--sk-line);background:rgba(255,255,255,.03);color:#fff;font:inherit}
+      .sa-form select option{background:#111}
+      .sa-form textarea{min-height:120px;resize:vertical}
+      .sa-form input:focus,.sa-form select:focus,.sa-form textarea:focus{outline:none;border-color:#fff}
+      .sa-form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+      @media (max-width:960px){.sa-team{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:620px){.sa-work{grid-template-columns:1fr}.sa-form .two{grid-template-columns:1fr}}
+    </style>
+
+    <!-- Selected work -->
+    <section class="sk-section" id="work">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal"><span class="sk-eyebrow">// Selected work</span><h2 class="sk-h2">Recent launches</h2></div>
+        <div class="sa-work">
+          <a class="sa-proj sk-reveal" href="ecomwomen.html"><div class="img" style="background-image:url('/assets/m1.webp')"></div><div class="cap"><h3>Maison Vell</h3><span>Luxury fashion<br/>Runway e-commerce</span></div></a>
+          <a class="sa-proj sk-reveal" href="ecomers.html"><div class="img" style="background-image:url('/assets/m2.webp')"></div><div class="cap"><h3>OKTA/9</h3><span>Technical outerwear<br/>360° product pages</span></div></a>
+          <a class="sa-proj sk-reveal" href="rk1.html"><div class="img" style="background-image:url('/assets/m6.webp')"></div><div class="cap"><h3>Zapline</h3><span>Fintech<br/>Launch site &amp; dashboard UI</span></div></a>
+          <a class="sa-proj sk-reveal" href="rk2.html"><div class="img" style="background-image:url('/assets/m3.webp')"></div><div class="cap"><h3>Nival</h3><span>AI identity<br/>Brand &amp; interactive web</span></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manifesto -->
+    <section class="sk-section alt" id="studio">
+      <div class="sk-wrap">
+        <span class="sk-eyebrow sk-reveal">// The studio</span>
+        <p class="sa-big sk-reveal" style="margin-top:18px">Twelve designers and engineers in one room. No hand-offs, no account managers — the people you meet on the first call are the people who build your site.</p>
+        <div class="sk-stats sk-reveal" style="margin-top:72px">
+          <div class="sk-stat"><b data-count="140" data-suffix="+">0</b><span>brands launched</span></div>
+          <div class="sk-stat"><b data-count="6">0</b><span>weeks, average launch</span></div>
+          <div class="sk-stat"><b data-count="98" data-suffix="">0</b><span>average Lighthouse score</span></div>
+          <div class="sk-stat"><b data-count="14">0</b><span>design awards</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="sk-section">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal"><span class="sk-eyebrow">// Process</span><h2 class="sk-h2">Six weeks, three moves</h2></div>
+        <div class="sk-steps">
+          <div class="sk-step sk-reveal"><h3>Discover</h3><p>Two workshops to understand your audience, your offer and what success looks like in numbers. You leave week one with a sitemap and a clear brief.</p></div>
+          <div class="sk-step sk-reveal"><h3>Design</h3><p>Art direction, type system and key pages designed in Figma with real copy. Two rounds of feedback, recorded walkthroughs, no surprises.</p></div>
+          <div class="sk-step sk-reveal"><h3>Build &amp; launch</h3><p>Hand-coded front-end on a headless CMS your team can edit. We launch, measure, and stay on for thirty days of tuning.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonial -->
+    <section class="sk-section alt">
+      <div class="sk-wrap">
+        <figure class="sk-reveal" style="margin:0">
+          <p class="sa-big">“They understood the brand faster than we did. Conversion is up 41% and, for the first time, our team actually enjoys updating the website.”</p>
+          <footer style="margin-top:28px;color:var(--sk-mut)"><b style="color:#fff;font-weight:500">Head of Brand</b> · Maison Vell</footer>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="sk-section">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal"><span class="sk-eyebrow">// People</span><h2 class="sk-h2">Who you'll work with</h2></div>
+        <div class="sa-team">
+          <div class="sk-reveal"><div class="face liquid-glass">I</div><b>Ines</b><span>Creative director</span></div>
+          <div class="sk-reveal"><div class="face liquid-glass">K</div><b>Kabir</b><span>Lead engineer</span></div>
+          <div class="sk-reveal"><div class="face liquid-glass">S</div><b>Sofia</b><span>Brand designer</span></div>
+          <div class="sk-reveal"><div class="face liquid-glass">T</div><b>Theo</b><span>Motion &amp; 3D</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Journal / FAQ -->
+    <section class="sk-section alt" id="journal">
+      <div class="sk-wrap">
+        <div class="sk-head center sk-reveal"><span class="sk-eyebrow">// Before you ask</span><h2 class="sk-h2">Working with us</h2></div>
+        <div class="sk-faq sk-reveal">
+          <details open><summary>What does a project cost?</summary><p>Most marketing sites land between $24k and $60k depending on scope, motion and integrations. We share a fixed quote after the first call.</p></details>
+          <details><summary>Can our team edit the site afterwards?</summary><p>Yes. Every build ships on a headless CMS with a recorded training session, so your team can publish pages without us.</p></details>
+          <details><summary>Do you work with early-stage startups?</summary><p>We take on two seed-stage launches per quarter with a lighter, four-week format.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="sk-section" id="contact">
+      <div class="sk-wrap">
+        <div class="sk-split">
+          <div class="sk-reveal">
+            <span class="sk-eyebrow">// Contact</span>
+            <h2 class="sk-h2">Start a project</h2>
+            <p class="sk-lead">Tell us a little about what you're building. We reply within two working days with next steps and availability.</p>
+            <p style="margin-top:28px;color:var(--sk-mut)">hello@studio-a.example<br/>Lisbon · Bengaluru · Remote</p>
+          </div>
+          <div class="sk-reveal">
+            <form class="sa-form" data-demo-form="Thank you! On a real site the studio would reply within two working days.">
+              <div class="two"><input required placeholder="Your name" aria-label="Your name" /><input type="email" required placeholder="Email" aria-label="Email" /></div>
+              <select aria-label="Budget"><option>Budget: $24k – $40k</option><option>Budget: $40k – $60k</option><option>Budget: $60k+</option></select>
+              <textarea placeholder="What are you building?" aria-label="Project details"></textarea>
+              <button class="sk-btn primary" type="submit" style="justify-self:start">Send enquiry ↗</button>
+            </form>
+            <p class="sk-note"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sk-footer">
+      <div class="sk-wrap">
+        <div class="sk-footer-grid">
+          <div><h4 style="font-family:'Instrument Serif',serif;font-style:italic;font-size:2rem;text-transform:none;letter-spacing:-1px">a</h4><p style="color:var(--sk-mut);max-width:300px">An independent design &amp; engineering studio.</p></div>
+          <div><h4>Studio</h4><ul><li><a href="#work">Work</a></li><li><a href="#studio">About</a></li><li><a href="#services">Services</a></li></ul></div>
+          <div><h4>Follow</h4><ul><li>Instagram</li><li>Dribbble</li><li>LinkedIn</li></ul></div>
+          <div><h4>Contact</h4><ul><li><a href="#contact">Start a project</a></li><li>Careers</li></ul></div>
+        </div>
+        <div class="sk-footer-bottom"><span>© <span data-year></span> Studio A</span><span class="sk-concept">Concept website designed &amp; built by BLuxury Tech</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      // BlurText: split into words, blur them in one by one when visible
+      document.querySelectorAll("[data-blur-text]").forEach(function (box) {
+        box.getAttribute("data-blur-text").split(" ").forEach(function (w, i) {
+          var s = document.createElement("span");
+          s.className = "blur-word";
+          s.textContent = w;
+          s.style.animationDelay = i * 0.1 + "s";
+          box.appendChild(s);
+        });
+        if (!("IntersectionObserver" in window)) { box.classList.add("in-view"); return; }
+        var io = new IntersectionObserver(function (entries) {
+          if (entries[0].isIntersecting) { box.classList.add("in-view"); io.disconnect(); }
+        }, { threshold: 0.1 });
+        io.observe(box);
+      });
+
+      // FadingVideo: fade in on load, fade out just before the end, then loop
+      document.querySelectorAll("video[data-fading]").forEach(function (v) {
+        var raf = null, fadingOut = false;
+        function fade(from, to, dur) {
+          var start = null;
+          cancelAnimationFrame(raf);
+          function step(t) {
+            if (start === null) start = t;
+            var p = Math.min((t - start) / dur, 1);
+            v.style.opacity = String(from + (to - from) * p);
+            if (p < 1) raf = requestAnimationFrame(step);
+          }
+          raf = requestAnimationFrame(step);
+        }
+        v.addEventListener("loadeddata", function () { fade(0, 1, 500); });
+        v.addEventListener("timeupdate", function () {
+          if (!v.duration) return;
+          if (v.duration - v.currentTime <= 0.55 && !fadingOut) { fadingOut = true; fade(1, 0, 550); }
+        });
+        v.addEventListener("ended", function () {
+          fadingOut = false;
+          v.currentTime = 0;
+          v.play().catch(function () {});
+          fade(0, 1, 500);
+        });
+        if (v.readyState >= 2) fade(0, 1, 500);
+      });
+    })();
+  </script>
+  <script src="site-kit.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <title>BLuxury Tech — Custom Software, Mobile Apps &amp; AI Automation</title>
+  <meta name="description" content="BLuxury Tech (B Luxury Private Limited) engineers autonomous AI agent networks, iOS and Android apps, enterprise SaaS portals, and zero-egress cloud platforms." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  <link rel="canonical" href="https://bluxurytech.com/" />
+
+  <meta property="og:site_name" content="BLuxury Tech" />
+  <meta property="og:title" content="BLuxury Tech — Autonomous AI Agents &amp; Enterprise Software" />
+  <meta property="og:description" content="Self-refining AI agent networks, cross-platform mobile apps, and scalable web portals by B Luxury Private Limited." />
+  <meta property="og:url" content="https://bluxurytech.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://bluxurytech.com/logo.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="BLuxury Tech — Autonomous AI Agents &amp; Enterprise Software" />
+  <meta name="twitter:description" content="Self-refining AI agent networks, cross-platform mobile apps, and scalable web portals by B Luxury Private Limited." />
+  <meta name="twitter:image" content="https://bluxurytech.com/logo.png" />
+
+    <!-- Google Entity & Social Profile Linkage (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://bluxurytech.com/#organization",
+          "name": "BLuxury Tech",
+          "legalName": "B Luxury Private Limited",
+          "alternateName": [
+            "B Luxury Tech",
+            "BLuxury",
+            "B Luxury",
+            "BluxuryTeck",
+            "Bluxux"
+          ],
+          "url": "https://bluxurytech.com/",
+          "logo": "https://bluxurytech.com/logo.png",
+          "description": "BLuxury Tech engineers autonomous AI agent networks, iOS and Android mobile apps, enterprise web portals, and zero-egress cloud infrastructure.",
+          "email": "info@bluxurytech.com",
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "sales",
+            "email": "info@bluxurytech.com",
+            "telephone": "+91-78938-28468",
+            "areaServed": "Worldwide",
+            "availableLanguage": ["English", "Hindi"]
+          },
+          "sameAs": [
+            "https://www.instagram.com/bluxurytech",
+            "https://bluxury.pages.dev/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://bluxurytech.com/#website",
+          "url": "https://bluxurytech.com/",
+          "name": "BLuxury Tech",
+          "alternateName": ["BLuxury", "B Luxury Tech"],
+          "publisher": {
+            "@id": "https://bluxurytech.com/#organization"
+          }
+        }
+      ]
+    }
+    </script>
+
+  <!-- Apply the saved theme before first paint so there is no flash -->
+  <script>
+    try { document.documentElement.setAttribute("data-theme", localStorage.getItem("blt-theme") || "light"); } catch (e) {}
+  </script>
+  <meta name="theme-color" content="#fcfcfb" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#050606" media="(prefers-color-scheme: dark)" />
+  <!-- Brand fonts the stylesheet is designed around (Manrope text, Syne for the logo only) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Syne:wght@800&display=swap" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Icon sprite (Lucide icons, same set the React build used) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></symbol>
+      <symbol id="i-cpu" viewBox="0 0 24 24"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect width="20" height="8" x="2" y="2" rx="2" ry="2"/><rect width="20" height="8" x="2" y="14" rx="2" ry="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></symbol>
+      <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+      <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z"/><path d="M20 3v4M22 5h-4M4 17v2M5 18H3"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    </defs>
+  </svg>
+  <style>
+    /* Lucide stroke defaults for every sprite icon */
+    svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  </style>
+
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header>
+    <div class="bar">
+      <a href="#top" class="logo" data-top>
+        <span class="logo-dot" aria-hidden="true"></span>
+        B LUXURY <i>TECH</i>
+      </a>
+
+      <nav id="main-nav">
+        <a href="#products" data-jump="products">Software</a>
+        <a href="#portfolio" data-jump="portfolio">Portfolio</a>
+        <a href="#process" data-jump="process">Process</a>
+        <a href="#audit" data-jump="audit">Contact</a>
+
+        <div class="nav-extra">
+          <a class="btn pf-nav-btn" href="https://bluxury.pages.dev/" aria-label="Open BLuxury Social App">BLuxury Social App</a>
+          <button type="button" class="btn ghost tog" data-theme-toggle data-label-dark="Dark theme" data-label-light="Light theme">Dark theme</button>
+          <button type="button" class="btn wa-btn" data-jump="audit">Book technical call</button>
+        </div>
+      </nav>
+
+      <div class="bar-actions">
+        <a class="btn pf-nav-btn desk-btn" href="https://bluxury.pages.dev/" aria-label="Open BLuxury Social App">
+          Live Product
+          <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+        </a>
+        <button type="button" class="btn ghost tog desk-btn" data-theme-toggle data-label-dark="Dark" data-label-light="Light" aria-label="Switch theme">Dark</button>
+        <button type="button" class="btn wa-btn desk-btn" data-jump="audit">Book technical call</button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="main-nav">
+          <span class="bar-line"></span>
+          <span class="bar-line"></span>
+          <span class="bar-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="wrap" style="width:100%">
+        <div class="eyebrow">
+          <span class="eyebrow-pulse"></span>
+          <span>Software &amp; AI engineering · India</span>
+        </div>
+        <h1>Custom software &amp; AI, built to scale.</h1>
+        <p>We design and build web platforms, iOS &amp; Android apps and AI automation for growing businesses, with fixed scopes, weekly releases and full code ownership.</p>
+        <div class="row">
+          <button type="button" class="btn wa-btn" data-jump="audit">
+            <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-message"/></svg>
+            Book technical call
+          </button>
+          <button type="button" class="btn ghost" data-jump="portfolio">See our work</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics-band">
+      <div class="wrap">
+        <div class="metrics-grid">
+          <div class="metric"><b>7</b><span>Complete concept websites you can open and explore below</span></div>
+          <div class="metric"><b>24 h</b><span>Written response to every project brief</span></div>
+          <div class="metric"><b>Weekly</b><span>Staging releases every Friday during a build</span></div>
+          <div class="metric"><b>100%</b><span>Source code &amp; IP ownership transferred on handover</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section id="products">
+      <div class="wrap">
+        <div class="head">
+          <span class="head-tag"><svg class="i" width="13" height="13" aria-hidden="true"><use href="#i-sparkles"/></svg> Core Engineering Capabilities</span>
+          <h2>Full-stack software &amp; AI systems built for production</h2>
+          <p>Every platform is built for security, speed and measurable business results.</p>
+        </div>
+
+        <div class="grid collapsed" id="svc-grid">
+          <div class="card tilt">
+            <div class="card-top">
+              <div class="ic"><svg class="i" width="25" height="25" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h4a4 4 0 0 1 4 4v5"/></svg></div>
+              <span class="card-badge">AI &amp; Automation</span>
+            </div>
+            <h3>Business and CRM automation</h3>
+            <p>WhatsApp and email enquiries are captured, documents are parsed automatically, and every lead lands in your CRM already followed up.</p>
+            <div class="card-tags"><span>Autonomous Agents</span><span>WhatsApp API</span><span>Webhooks</span></div>
+          </div>
+
+          <div class="card tilt">
+            <div class="card-top">
+              <div class="ic"><svg class="i" width="25" height="25" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
+              <span class="card-badge">Mobile Engineering</span>
+            </div>
+            <h3>iOS and Android apps</h3>
+            <p>Polished apps that feel native on every phone, with offline support, push notifications, and real-time media syncing across devices.</p>
+            <div class="card-tags"><span>React Native</span><span>iOS</span><span>Android</span><span>Offline Sync</span></div>
+          </div>
+
+          <div class="card tilt">
+            <div class="card-top">
+              <div class="ic"><svg class="i" width="25" height="25" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 13l3-3 3 2 4-5"/></svg></div>
+              <span class="card-badge">Full-Stack Web</span>
+            </div>
+            <h3>Enterprise web portals &amp; SaaS</h3>
+            <p>Custom multi-tenant SaaS dashboards and internal ERPs built for heavy daily use. Thousands of records stay fast, clear, and secure.</p>
+            <div class="card-tags"><span>React</span><span>TypeScript</span><span>PostgreSQL</span><span>RBAC</span></div>
+          </div>
+
+          <div class="card tilt">
+            <div class="card-top">
+              <div class="ic"><svg class="i" width="25" height="25" viewBox="0 0 24 24"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/></svg></div>
+              <span class="card-badge">Cloud &amp; DevOps</span>
+            </div>
+            <h3>Zero-egress cloud infrastructure</h3>
+            <p>Cloudflare Workers, R2 object storage, and edge databases architected for sub-50ms global response times with zero bandwidth egress fees.</p>
+            <div class="card-tags"><span>Cloudflare R2</span><span>Edge Workers</span><span>Docker</span></div>
+          </div>
+
+          <div class="card tilt">
+            <div class="card-top">
+              <div class="ic"><svg class="i" width="25" height="25" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <span class="card-badge">APIs &amp; Integrations</span>
+            </div>
+            <h3>Custom APIs &amp; payment pipelines</h3>
+            <p>High-throughput REST and real-time event APIs connecting payment gateways, ERPs, logistics partners, and legacy databases cleanly.</p>
+            <div class="card-tags"><span>Node.js</span><span>Python</span><span>REST / SSE</span><span>Payments</span></div>
+          </div>
+
+          <div class="card tilt">
+            <div class="card-top">
+              <div class="ic"><svg class="i" width="25" height="25" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></div>
+              <span class="card-badge">AI &amp; 3D Web</span>
+            </div>
+            <h3>Custom AI pipelines &amp; 3D commerce</h3>
+            <p>Private document search (RAG), automated data extraction, and interactive WebGL / Three.js product configurators that convert visitors.</p>
+            <div class="card-tags"><span>PyTorch</span><span>RAG Search</span><span>Three.js</span><span>WebGL</span></div>
+          </div>
+        </div>
+        <button type="button" class="btn ghost m-more" id="svc-more">See all 6 services</button>
+
+        <div class="stack-box collapsed" id="stack-box">
+          <div class="stack-header">
+            <h3>Production Technology Stack</h3>
+            <span>Battle-tested frameworks &amp; zero-egress cloud infrastructure</span>
+            <button type="button" class="btn ghost tog stack-toggle" id="stack-toggle" aria-expanded="false" aria-controls="stack-grid">Show</button>
+          </div>
+          <div class="stack-grid" id="stack-grid">
+            <div class="stack-col">
+              <strong><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-globe"/></svg> Frontend &amp; Mobile</strong>
+              <div class="stack-pills"><span>React 19</span><span>TypeScript</span><span>Next.js</span><span>React Native</span><span>Three.js / WebGL</span><span>Tailwind CSS</span></div>
+            </div>
+            <div class="stack-col">
+              <strong><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-server"/></svg> Backend &amp; APIs</strong>
+              <div class="stack-pills"><span>Node.js</span><span>Python / FastAPI</span><span>REST &amp; WebSockets</span><span>Multi-Tenant Auth</span></div>
+            </div>
+            <div class="stack-col">
+              <strong><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-cpu"/></svg> Data &amp; AI Systems</strong>
+              <div class="stack-pills"><span>PostgreSQL</span><span>MongoDB Atlas</span><span>SQLite Edge</span><span>PyTorch</span><span>Private RAG search</span></div>
+            </div>
+            <div class="stack-col">
+              <strong><svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-shield"/></svg> Cloud &amp; Security</strong>
+              <div class="stack-pills"><span>Cloudflare Pages</span><span>Cloudflare R2</span><span>Docker</span><span>CI/CD Pipelines</span><span>Encrypted RBAC</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolio" class="portfolio-band">
+      <div class="wrap">
+        <div class="head">
+          <span class="head-tag">Concept Websites</span>
+          <h2>Our craft, live in your browser</h2>
+          <p>Seven complete company websites designed and coded by our team, each with its own product, pricing and story. Click any card to open the full site.</p>
+        </div>
+        <!-- Cards are rendered by app.js from the PROJECTS list -->
+        <div class="pf-gallery collapsed" id="pf-gallery"></div>
+        <button type="button" class="btn ghost pf-more" id="pf-more">See all projects</button>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="wrap">
+        <div class="head">
+          <span class="head-tag">Delivery &amp; Engagement</span>
+          <h2>Structured engineering from spec to launch</h2>
+          <p>Clear weekly milestones, transparent Git repositories, and zero black-box surprises.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step"><b>01</b><h3>Technical scoping</h3><p>We audit your bottlenecks, define system specs, and lock measurable KPIs.</p></div>
+          <div class="step"><b>02</b><h3>Architecture &amp; UI/UX</h3><p>Database schema, API contracts, and interactive wireframes signed off before coding.</p></div>
+          <div class="step"><b>03</b><h3>Weekly sprint builds</h3><p>Live staging links ship every Friday so your team tests real features continuously.</p></div>
+          <div class="step"><b>04</b><h3>Production handover</h3><p>Zero-downtime deployment, automated monitoring, documentation, and full repo transfer.</p></div>
+        </div>
+
+        <div class="engage-grid">
+          <div class="engage-card featured">
+            <div>
+              <span class="engage-tag">Fixed-Scope Delivery</span>
+              <h3>Custom MVP, Web Portal or Mobile App</h3>
+              <p>Ideal for launching a new SaaS product, internal operations portal, or customer-facing mobile app on a predictable timeline.</p>
+              <ul class="engage-list">
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Complete UI/UX design + full-stack engineering</span></li>
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Production deployment on zero-egress cloud</span></li>
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>100% source code ownership &amp; technical docs</span></li>
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>30 days of post-launch priority support included</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn wa-btn" data-jump="audit">Request proposal</button>
+          </div>
+
+          <div class="engage-card">
+            <div>
+              <span class="engage-tag">Dedicated Engineering Partner</span>
+              <h3>AI Automation &amp; Continuous Scaling</h3>
+              <p>Ideal for established businesses automating sales/support pipelines, integrating ERPs, or scaling high-traffic platforms.</p>
+              <ul class="engage-list">
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Custom WhatsApp, email &amp; CRM autonomous agents</span></li>
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Dedicated weekly engineering sprints &amp; SLA</span></li>
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Cloud cost optimization &amp; database tuning</span></li>
+                <li><svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg><span>Direct Slack / WhatsApp channel with lead engineers</span></li>
+              </ul>
+            </div>
+            <button type="button" class="btn ghost" data-jump="audit">Request proposal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="audit">
+      <div class="wrap">
+        <div class="cta">
+          <div>
+            <div class="cta-pill">
+              <svg class="i" width="13" height="13" aria-hidden="true"><use href="#i-message"/></svg> Engineering Intake Desk
+            </div>
+            <h2>Book a technical &amp; architecture call</h2>
+            <p>Submit your project brief and attach any specs or RFPs. It goes straight to our engineering team, and you get a reference number plus a written response within 24 hours.</p>
+
+            <div class="trust-points">
+              <div><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-shield"/></svg> <span>NDA-ready consultations &amp; 100% client IP ownership</span></div>
+              <div><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-terminal"/></svg> <span>Direct consultation with senior full-stack &amp; AI architects</span></div>
+              <div><svg class="i" width="18" height="18" aria-hidden="true"><use href="#i-check"/></svg> <span>Written scope, architecture diagram &amp; milestone estimate within 24h</span></div>
+            </div>
+
+            <div class="wa-direct-box">
+              <div>
+                <small>Priority WhatsApp Line</small>
+                <strong>+91 78938 28468</strong>
+              </div>
+              <a class="btn ghost tog" target="_blank" rel="noopener noreferrer"
+                 data-wa="Hello BLuxury Tech, I'd like to discuss a custom software / AI project.">
+                Chat directly
+                <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              </a>
+            </div>
+
+            <div class="wa-direct-box">
+              <div>
+                <small>Email Our Team</small>
+                <strong>info@bluxurytech.com</strong>
+              </div>
+              <a class="btn ghost tog" target="_blank" rel="noopener noreferrer" data-gmail="Project enquiry — BLuxury Tech">
+                Send email
+                <svg class="i" width="14" height="14" aria-hidden="true"><use href="#i-mail"/></svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- Success panel (shown after a brief is accepted) -->
+          <div class="lead-ok" role="status" id="lead-ok" hidden>
+            <svg class="i" width="34" height="34" style="color:var(--green)" aria-hidden="true"><use href="#i-check"/></svg>
+            <h3>Thanks, <span id="ok-name"></span> — your brief is in.</h3>
+            <p>Your reference number is</p>
+            <span class="ref" id="ok-ref"></span>
+            <p>A senior engineer will review it and reply from <a id="ok-mail" target="_blank" rel="noopener noreferrer">info@bluxurytech.com</a> within 24 hours. Quote this reference in any follow-up.</p>
+            <div class="row">
+              <a class="btn wa-btn" id="ok-wa" target="_blank" rel="noopener noreferrer">
+                <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-message"/></svg> Follow up on WhatsApp
+              </a>
+              <button type="button" class="btn ghost tog" id="ok-again">Send another brief</button>
+            </div>
+          </div>
+
+          <form class="f" id="lead-form" novalidate>
+            <div class="hp" aria-hidden="true">
+              <label for="w">Website</label>
+              <input id="w" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+            <div class="f-row">
+              <div class="fld">
+                <label for="n">Full name *</label>
+                <input id="n" name="name" type="text" placeholder="Arjun Sharma" autocomplete="name" maxlength="120" />
+                <span class="fld-err" data-err="name" hidden></span>
+              </div>
+              <div class="fld">
+                <label for="c">Company / Organization</label>
+                <input id="c" name="company" type="text" placeholder="Acme Enterprises" autocomplete="organization" maxlength="160" />
+              </div>
+            </div>
+
+            <div class="f-row">
+              <div class="fld">
+                <label for="e">Work email *</label>
+                <input id="e" name="email" type="email" placeholder="you@company.com" autocomplete="email" maxlength="254" />
+                <span class="fld-err" data-err="email" hidden></span>
+              </div>
+              <div class="fld">
+                <label for="ph">Phone / WhatsApp</label>
+                <input id="ph" name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" maxlength="32" />
+                <span class="fld-err" data-err="phone" hidden></span>
+              </div>
+            </div>
+
+            <div class="f-row sel-row">
+              <div class="fld">
+                <label for="t">Target timeline</label>
+                <select id="t" name="timeline">
+                  <option>Immediate (Within 2 weeks)</option>
+                  <option>This Month (2–4 weeks)</option>
+                  <option>Next Quarter (1–3 months)</option>
+                  <option>Exploring Architecture &amp; Pricing</option>
+                </select>
+              </div>
+              <div class="fld">
+                <label for="b">Estimated budget</label>
+                <select id="b" name="budget">
+                  <option>Not sure yet</option>
+                  <option>Under ₹5 Lakh / $6k</option>
+                  <option>₹5–15 Lakh / $6k–18k</option>
+                  <option>₹15–50 Lakh / $18k–60k</option>
+                  <option>₹50 Lakh+ / $60k+</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fld">
+              <label for="p">Engineering focus</label>
+              <select id="p" name="focus">
+                <option>Automation pipelines &amp; AI agents</option>
+                <option>Custom web portal or SaaS platform</option>
+                <option>iOS and Android mobile app</option>
+                <option>API integration &amp; payment systems</option>
+                <option>Cloud cost &amp; zero-egress migration</option>
+              </select>
+            </div>
+
+            <div class="fld">
+              <label for="m">Project brief or current bottleneck</label>
+              <textarea id="m" name="notes" maxlength="5000" placeholder="Briefly describe your product, users, or workflow you want to automate..."></textarea>
+            </div>
+
+            <div class="fld">
+              <label for="files">Attachments (optional)</label>
+              <label class="file-drop" id="file-drop">
+                <input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp,.zip" />
+                <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+                <span id="file-hint">RFP, spec, wireframes — PDF, Office, images or ZIP, up to 10 MB</span>
+              </label>
+              <ul class="file-list" id="file-list" hidden></ul>
+              <span class="fld-err" data-err="files" hidden></span>
+            </div>
+
+            <button type="submit" class="btn wa-btn" id="submit-btn">
+              <svg class="i" width="17" height="17" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+              <span>Submit Project Brief</span>
+            </button>
+
+            <div class="msg" id="form-msg" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="m-cta" id="m-cta" role="region" aria-label="Quick contact">
+    <a class="btn ghost" target="_blank" rel="noopener noreferrer" data-wa="Hello BLuxury Tech, I'd like to discuss a project.">
+      <svg class="i" width="16" height="16" aria-hidden="true"><use href="#i-message"/></svg> WhatsApp
+    </a>
+    <button type="button" class="btn wa-btn" data-jump="audit">Book a call</button>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <span class="logo-dot" aria-hidden="true"></span>
+          B LUXURY <i>TECH</i>
+        </div>
+        <p>Bespoke enterprise software engineering, autonomous AI agent pipelines, and custom mobile &amp; web platforms. Operating division of <strong>B Luxury Private Limited</strong>.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Solutions</h4>
+        <ul>
+          <li><a href="#products" data-jump="products">AI &amp; CRM Automation</a></li>
+          <li><a href="#products" data-jump="products">iOS &amp; Android Apps</a></li>
+          <li><a href="#products" data-jump="products">Enterprise SaaS Portals</a></li>
+          <li><a href="#products" data-jump="products">Zero-Egress Cloud</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company &amp; Direct Desk</h4>
+        <ul>
+          <li><a target="_blank" rel="noopener noreferrer" data-gmail="">info@bluxurytech.com</a></li>
+          <li><a target="_blank" rel="noopener noreferrer" data-wa="Hello BLuxury Tech, I'd like to schedule a technical call.">WhatsApp (+91 78938 28468)</a></li>
+          <li><a href="https://bluxury.pages.dev/" target="_blank" rel="noopener noreferrer">BLuxury Social App</a></li>
+          <li><a href="https://www.instagram.com/bluxurytech" target="_blank" rel="noopener noreferrer">Instagram (@bluxurytech)</a></li>
+          <li><a href="#audit" data-jump="audit">Book a technical call</a></li>
+          <li><a href="/privacy">Privacy policy</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="year">2026</span> B Luxury Private Limited. All rights reserved.</span>
+      <span>Based in India · Working with clients worldwide · <a href="/privacy">Privacy</a></span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

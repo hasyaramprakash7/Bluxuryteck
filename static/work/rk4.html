@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>ECLIPSIO — BLuxury Tech Portfolio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Poppins:wght@600&display=swap" />
+  <link rel="stylesheet" href="tw.css" />
+  <link rel="stylesheet" href="site-kit.css" />
+  <style>
+    :root{ --u: min(100vw / 1448, 100dvh / 1086); }
+    html, body{ margin:0; padding:0; background:#000; }
+    html{ scroll-behavior:smooth; }
+
+    .ec-root{
+      font-family:'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      font-feature-settings:'cv11','ss01';
+      font-synthesis-weight:none;
+    }
+    .ec-poppins{ font-family:'Poppins', ui-sans-serif, system-ui, sans-serif; }
+    .ec-static{ cursor:default; -webkit-user-select:none; user-select:none; }
+
+    @keyframes ecFade   { from{opacity:0;} to{opacity:1;} }
+    @keyframes ecRise   { from{opacity:0; transform:translateY(24px);} to{opacity:1; transform:translateY(0);} }
+    @keyframes ecSettle { from{opacity:0; transform:translateY(-10px) scale(.94);} to{opacity:1; transform:translateY(0) scale(1);} }
+    @keyframes ecScroll { from{transform:translate3d(0,0,0);} to{transform:translate3d(-50%,0,0);} }
+
+    .ec-fade, .ec-rise, .ec-settle{ animation-duration:.95s; animation-timing-function:cubic-bezier(.22,.61,.36,1); animation-fill-mode:both; }
+    .ec-fade   { animation-name:ecFade; }
+    .ec-rise   { animation-name:ecRise; }
+    .ec-settle { animation-name:ecSettle; animation-duration:.85s; }
+
+    .ec-rim::before, .ec-rim-ghost::before{
+      content:""; position:absolute; inset:0; border-radius:inherit; padding:1px;
+      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite:xor;
+      mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask-composite:exclude; pointer-events:none;
+    }
+    .ec-rim::before{ background:linear-gradient(45deg, rgba(255,172,92,.95) 0%, rgba(238,127,32,.32) 34%, rgba(238,127,32,.06) 62%, rgba(255,200,160,.45) 100%); }
+    .ec-rim-ghost::before{ background:linear-gradient(115deg, rgba(255,255,255,.55) 0%, rgba(150,124,102,.28) 45%, rgba(236,122,28,.95) 100%); opacity:.9; transition:opacity .35s ease; }
+    .ec-rim-ghost:hover::before{ opacity:1; }
+
+    .ec-mask-x{
+      -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+      mask-image:linear-gradient(90deg, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    }
+    @media (max-width:767px){
+      .ec-mask-x{
+        -webkit-mask-image:linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+        mask-image:linear-gradient(90deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      }
+    }
+    .ec-track{ animation:ecScroll 46s linear infinite; will-change:transform; }
+    .ec-strip:hover .ec-track{ animation-play-state:paused; }
+
+    @media (prefers-reduced-motion:reduce){
+      .ec-fade,.ec-rise,.ec-settle{ animation:none !important; opacity:1 !important; transform:none !important; }
+      .ec-track{ animation:none !important; }
+      .ec-video{ display:none !important; }
+      .ec-primary,.ec-ghost,.ec-video{ transition:none !important; }
+    }
+    .lg-ic{ fill:none; stroke:currentColor; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  </style>
+</head>
+<body data-num="06" data-title="ECLIPSIO" data-accent="#5b3bd1">
+  <section class="ec-root relative h-[100dvh] w-full overflow-hidden bg-black text-white antialiased" aria-label="Eclipsio hero">
+
+    <!-- SCENE -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
+      <div class="absolute bottom-0 left-1/2 aspect-[1448/1086] w-[calc(1448*var(--u))] -translate-x-1/2 max-md:w-[190vw]">
+        <img src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/b4b7e033-b082-4f09-8ec4-2fabca30c4b4.webp"
+          alt="" draggable="false" class="h-full w-full select-none object-cover object-bottom" />
+        <video id="ec-video" src="https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/48106c12-33c9-4cea-9780-4a080477405e.mp4"
+          muted loop playsinline preload="auto"
+          class="ec-video pointer-events-none absolute bottom-0 left-1/2 aspect-[1930/1086] h-full -translate-x-1/2 select-none object-cover object-bottom transition-opacity duration-1000 opacity-0"></video>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="relative z-10 mx-auto flex h-full w-[calc(1448*var(--u))] max-w-full flex-col">
+
+      <header class="relative h-[calc(124.5*var(--u))] flex-none max-md:h-16">
+        <div class="absolute inset-x-0 top-[calc(34*var(--u))] flex h-[calc(37.7*var(--u))] items-center justify-center max-md:top-3.5 max-md:h-10">
+
+          <span class="ec-fade ec-static absolute left-[calc(68*var(--u))] top-0 flex h-full items-center gap-2 text-white max-md:left-[18px] max-md:gap-1.5" style="animation-delay:.05s" aria-label="Eclipsio">
+            <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" class="h-[calc(31*var(--u))] w-auto max-md:h-[22px]" aria-hidden="true">
+              <path d="M4 4v12a6 6 0 0 0 12 0V4" />
+              <path d="M23 28V15a5.5 5.5 0 0 1 11 0v13" />
+            </svg>
+            <span class="text-[calc(27.8*var(--u))] font-semibold leading-none tracking-[-0.03em] max-md:text-[20px]">Eclipsio</span>
+          </span>
+
+          <nav class="ec-fade ec-static hidden items-center gap-[calc(42.6*var(--u))] md:flex" style="animation-delay:.12s" aria-label="Primary">
+            <a href="#work" class="text-[calc(16.25*var(--u))] font-semibold text-white/75 transition-colors duration-300 hover:text-white">Work</a>
+            <a href="#showcase" class="text-[calc(16.25*var(--u))] font-semibold text-white/75 transition-colors duration-300 hover:text-white">Showcase</a>
+            <a href="#members" class="text-[calc(16.25*var(--u))] font-semibold text-white/75 transition-colors duration-300 hover:text-white">Members</a>
+            <a href="#journal" class="text-[calc(16.25*var(--u))] font-semibold text-white/75 transition-colors duration-300 hover:text-white">Journal</a>
+          </nav>
+
+          <a href="#pricing" class="ec-fade ec-static absolute right-[calc(62*var(--u))] top-0 hidden h-full items-center rounded-full bg-white px-[calc(24*var(--u))] text-[calc(16*var(--u))] font-semibold text-black transition-transform duration-300 hover:-translate-y-px hover:shadow-[0_8px_30px_rgba(255,255,255,0.18)] md:inline-flex" style="animation-delay:.18s">Start Creating</a>
+
+          <button type="button" id="ec-menu-btn" aria-expanded="false" aria-controls="ec-menu" aria-label="Open menu"
+            class="ec-fade absolute right-[18px] top-0 flex aspect-square h-full items-center justify-center rounded-full border border-white/15 bg-white/[0.06] backdrop-blur-md md:hidden" style="animation-delay:.18s">
+            <span class="relative block h-3 w-4" aria-hidden="true">
+              <i id="ec-l1" class="absolute left-0 h-[1.7px] w-full rounded bg-white transition-transform duration-300 top-[2px]"></i>
+              <i id="ec-l2" class="absolute left-0 h-[1.7px] w-full rounded bg-white transition-transform duration-300 top-[9px]"></i>
+            </span>
+          </button>
+        </div>
+
+        <div id="ec-menu" hidden class="ec-static absolute right-[18px] z-50 flex w-[190px] flex-col gap-0.5 rounded-[18px] border border-white/10 bg-[#0a0a0b]/95 p-1.5 shadow-[0_24px_60px_rgba(0,0,0,0.75)] backdrop-blur-xl md:hidden" style="top:calc(14px + 40px + 8px)">
+          <a href="#work" class="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-white/80 transition-colors hover:bg-white/[0.07] hover:text-white">Work</a>
+          <a href="#showcase" class="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-white/80 transition-colors hover:bg-white/[0.07] hover:text-white">Showcase</a>
+          <a href="#members" class="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-white/80 transition-colors hover:bg-white/[0.07] hover:text-white">Members</a>
+          <a href="#journal" class="rounded-xl px-3 py-2.5 text-[15px] font-semibold text-white/80 transition-colors hover:bg-white/[0.07] hover:text-white">Journal</a>
+          <a href="#pricing" class="mt-1 rounded-xl bg-white px-3 py-2.5 text-center text-[15px] font-semibold text-black">Start Creating</a>
+        </div>
+      </header>
+
+      <main class="flex flex-col items-center text-center">
+        <div class="flex w-full flex-col items-center px-[18px] md:px-0">
+
+          <div class="ec-rim ec-settle ec-static relative inline-flex h-[calc(43.9*var(--u))] items-center gap-[calc(10*var(--u))] rounded-full bg-[linear-gradient(180deg,rgba(255,175,115,0.10)_0%,rgba(60,28,10,0.34)_55%,rgba(24,12,6,0.58)_100%)] px-[calc(24*var(--u))] shadow-[inset_0_0_26px_rgba(238,127,32,0.20),inset_0_1px_0_rgba(255,226,200,0.20),0_10px_36px_rgba(238,127,32,0.10)] backdrop-blur-[10px] max-md:h-[34px] max-md:gap-2 max-md:px-3.5" style="animation-delay:.30s">
+            <span class="h-[calc(7*var(--u))] w-[calc(7*var(--u))] flex-none rounded-full bg-[#f7c69b] shadow-[0_0_8px_2px_rgba(247,198,155,0.80),0_0_18px_rgba(238,127,32,0.65)] max-md:h-1.5 max-md:w-1.5" aria-hidden="true"></span>
+            <span class="whitespace-nowrap text-[calc(15.6*var(--u))] font-medium tracking-[.01em] text-[#b9b9bd] max-md:text-[11.5px]">Shine Your Name Brighter Tonight</span>
+          </div>
+
+          <h1 class="ec-static mt-[calc(26*var(--u))] text-[calc(78.8*var(--u))] leading-[calc(81*var(--u))] tracking-[-0.022em] text-white [font-weight:750] max-md:mt-[18px] max-md:max-w-full max-md:text-[clamp(28px,8.6vw,38px)] max-md:leading-[1.1] max-md:text-balance">
+            <span class="ec-rise block" style="animation-delay:.42s">Launch a Personal Brand That</span>
+            <span class="ec-rise block" style="animation-delay:.52s">Outshines Every Résumé</span>
+          </h1>
+
+          <p class="ec-rise ec-static mt-[calc(22*var(--u))] max-w-[calc(1010*var(--u))] text-[calc(22.6*var(--u))] leading-[calc(36*var(--u))] tracking-[.031em] text-[#bcbcbe] max-md:mt-3.5 max-md:text-[14.5px] max-md:leading-[22px]" style="animation-delay:.66s">
+            Whether you're a designer, developer, or creator, Eclipsio will help
+            <br class="hidden md:block" /> you glow brighter with a site
+            that feels polished, and you.
+          </p>
+
+          <div class="ec-static mt-[calc(30*var(--u))] flex w-full justify-center gap-[calc(14*var(--u))] max-md:mt-[22px] max-md:gap-3">
+            <a href="#pricing" class="ec-rise ec-primary inline-flex h-[calc(55.4*var(--u))] items-center justify-center rounded-full border border-white/55 bg-[linear-gradient(180deg,#f28a2a_0%,#ec7a1c_100%)] px-[calc(36*var(--u))] text-[calc(18.5*var(--u))] font-semibold text-white shadow-[0_0_0_0_rgba(238,127,32,0)] transition-[box-shadow,transform,filter] duration-300 hover:-translate-y-px hover:brightness-105 hover:shadow-[0_0_38px_rgba(238,127,32,0.55),0_0_86px_rgba(238,127,32,0.22)] max-md:h-[50px] max-md:flex-1 max-md:min-w-0 max-md:px-3 max-md:text-[15px]" style="animation-delay:.78s">Start Creating</a>
+            <a href="#showcase" class="ec-rise ec-rim-ghost ec-ghost relative inline-flex h-[calc(55.4*var(--u))] items-center justify-center rounded-full bg-black px-[calc(36*var(--u))] text-[calc(18.5*var(--u))] font-semibold text-white transition-[background-color,transform] duration-300 hover:-translate-y-px hover:bg-[#0a0806] max-md:h-[50px] max-md:flex-1 max-md:min-w-0 max-md:px-3 max-md:text-[15px]" style="animation-delay:.86s">View Samples</a>
+          </div>
+        </div>
+
+        <!-- logo strip -->
+        <div class="ec-strip ec-mask-x ec-rise ec-static mt-[calc(34*var(--u))] h-[calc(56*var(--u))] w-[calc(892*var(--u))] overflow-hidden rounded-full border border-[rgba(255,190,140,0.16)] bg-[linear-gradient(180deg,rgba(255,255,255,0.075)_0%,rgba(255,255,255,0.018)_100%)] backdrop-blur-[14px] max-md:mt-6 max-md:h-11 max-md:w-full max-md:rounded-none max-md:border-0 max-md:bg-none max-md:backdrop-blur-none" style="animation-delay:.98s">
+          <div class="relative h-full overflow-hidden">
+            <div id="ec-track" class="ec-track flex h-full w-max items-center"></div>
+          </div>
+        </div>
+      </main>
+
+      <div class="min-h-0 flex-1"></div>
+    </div>
+  </section>
+
+  <!-- ================= FULL SITE ================= -->
+  <div class="sk" id="site">
+    <style>
+      .sk{--sk-bg:#000;--sk-bg-2:#0a0705;--sk-fg:#f5f2ee;--sk-mut:rgba(214,206,198,.66);--sk-line:rgba(255,190,140,.14);
+          --sk-card:rgba(255,255,255,.035);--sk-accent:#ec7a1c;--sk-accent-ink:#fff;--sk-radius:22px;--sk-head-weight:700;
+          --sk-font:'Inter',ui-sans-serif,system-ui,sans-serif;--sk-head-track:-.03em}
+      .sk .sk-btn{border-radius:999px}
+      .sk .sk-btn.primary{background:linear-gradient(180deg,#f28a2a,#ec7a1c);box-shadow:0 0 30px rgba(238,127,32,.35)}
+      .ec-tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+      .ec-site{border:1px solid var(--sk-line);border-radius:18px;overflow:hidden;background:#0d0a08;transition:transform .35s,border-color .35s}
+      .ec-site:hover{transform:translateY(-6px);border-color:rgba(236,122,28,.6)}
+      .ec-site .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--sk-line)}
+      .ec-site .bar i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18)}
+      .ec-site .pv{height:210px;padding:22px;display:flex;flex-direction:column;gap:10px;position:relative}
+      .ec-site .pv b{font-size:1.25rem;letter-spacing:-.02em;line-height:1.15}
+      .ec-site .pv .ln{height:7px;border-radius:9px;background:rgba(255,255,255,.14)}
+      .ec-site .pv .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:auto}
+      .ec-site .pv .tiles span{height:46px;border-radius:9px}
+      .ec-site .meta{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-top:1px solid var(--sk-line);font-size:.88rem}
+      .ec-site .meta small{color:var(--sk-mut)}
+      .ec-feat{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--sk-line);border:1px solid var(--sk-line);border-radius:22px;overflow:hidden}
+      .ec-feat > div{background:#050403;padding:32px}
+      .ec-feat h3{font-size:1.15rem;margin-bottom:8px}
+      .ec-feat p{color:var(--sk-mut);font-size:.94rem}
+      .ec-feat .sk-icon{background:rgba(236,122,28,.14)}
+      .ec-editor{border:1px solid var(--sk-line);border-radius:22px;background:#0a0806;overflow:hidden;box-shadow:0 40px 120px -60px rgba(236,122,28,.55)}
+      .ec-editor .top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--sk-line);font-size:.82rem;color:var(--sk-mut)}
+      .ec-editor .top b{color:#7ee0a8;font-weight:600}
+      .ec-editor .body{display:grid;grid-template-columns:150px 1fr;min-height:300px}
+      .ec-editor .side{border-right:1px solid var(--sk-line);padding:14px;display:grid;gap:8px;align-content:start;font-size:.8rem;color:var(--sk-mut)}
+      .ec-editor .side span{padding:8px 10px;border-radius:9px;border:1px solid var(--sk-line)}
+      .ec-editor .side span.on{background:rgba(236,122,28,.16);color:#fff;border-color:rgba(236,122,28,.5)}
+      .ec-editor .canvas{padding:28px;display:flex;flex-direction:column;gap:12px}
+      .ec-editor .canvas h4{font-size:1.6rem;letter-spacing:-.03em}
+      .ec-editor .canvas .ln{height:8px;border-radius:9px;background:rgba(255,255,255,.12)}
+      .ec-editor .canvas .row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+      .ec-editor .canvas .row span{height:80px;border-radius:12px;background:linear-gradient(135deg,rgba(236,122,28,.4),rgba(255,255,255,.05))}
+      .ec-editor .canvas .sel{outline:2px dashed rgba(236,122,28,.8);outline-offset:6px;border-radius:10px}
+      @media (max-width:960px){.ec-tpl,.ec-feat{grid-template-columns:1fr 1fr}}
+      @media (max-width:620px){.ec-tpl,.ec-feat{grid-template-columns:1fr}.ec-editor .body{grid-template-columns:1fr}.ec-editor .side{display:none}}
+    </style>
+
+    <!-- Templates -->
+    <section class="sk-section" id="showcase">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal">
+          <span class="sk-eyebrow">Templates</span>
+          <h2 class="sk-h2">Start from a site that already looks like you.</h2>
+          <p class="sk-lead">Forty-plus templates designed for designers, developers, writers and coaches. Swap fonts, colours and sections in a click — every one is fast and mobile-ready.</p>
+        </div>
+        <div class="ec-tpl">
+          <a class="ec-site sk-reveal" href="#pricing"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="pv" style="background:radial-gradient(120% 90% at 80% 0%,rgba(236,122,28,.35),transparent 60%)"><b>Maya Rao<br/>Product designer</b><div class="ln" style="width:70%"></div><div class="ln" style="width:50%"></div>
+              <div class="tiles"><span style="background:#2a1a10"></span><span style="background:#3a2416"></span><span style="background:#1f1712"></span></div></div>
+            <div class="meta"><span>Portfolio</span><small>Designers</small></div></a>
+          <a class="ec-site sk-reveal" href="#pricing"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="pv" style="background:linear-gradient(160deg,#0f1418,#060606)"><b style="font-family:ui-monospace,monospace;font-size:1.05rem">~/dev/arjun<br/>builds fast things_</b><div class="ln" style="width:80%"></div><div class="ln" style="width:60%"></div>
+              <div class="tiles"><span style="background:#13221c"></span><span style="background:#122027"></span><span style="background:#1a1a24"></span></div></div>
+            <div class="meta"><span>Résumé + projects</span><small>Developers</small></div></a>
+          <a class="ec-site sk-reveal" href="#pricing"><div class="bar"><i></i><i></i><i></i></div>
+            <div class="pv" style="background:linear-gradient(180deg,#f5efe7,#e8dccd);color:#2a1c12"><b style="font-family:Georgia,serif;font-weight:400;font-size:1.4rem">Notes on<br/>slow living</b><div class="ln" style="width:75%;background:rgba(0,0,0,.12)"></div><div class="ln" style="width:55%;background:rgba(0,0,0,.12)"></div>
+              <div class="tiles"><span style="background:#d9c8b4"></span><span style="background:#cdb69c"></span><span style="background:#e1d3c2"></span></div></div>
+            <div class="meta"><span>Newsletter + blog</span><small>Writers</small></div></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="sk-section alt" id="work">
+      <div class="sk-wrap">
+        <div class="sk-head center sk-reveal"><span class="sk-eyebrow">Everything included</span><h2 class="sk-h2">More than a link-in-bio. Less work than a web agency.</h2></div>
+        <div class="ec-feat sk-reveal">
+          <div><div class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Your own domain</h3><p>Connect yourname.com in two minutes, with free SSL and global hosting.</p></div>
+          <div><div class="sk-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div><h3>Portfolio blocks</h3><p>Case studies, galleries, video reels and GitHub repos that pull in live.</p></div>
+          <div><div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg></div><h3>Newsletter built in</h3><p>Collect subscribers and send updates without bolting on another tool.</p></div>
+          <div><div class="sk-icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 11h18"/></svg></div><h3>Bookings &amp; payments</h3><p>Sell calls, sessions or digital products. Payouts land in your bank weekly.</p></div>
+          <div><div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 5-6"/></svg></div><h3>Privacy-first analytics</h3><p>See who visits and where they came from — no cookie banners needed.</p></div>
+          <div><div class="sk-icon"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div><h3>SEO that just works</h3><p>Clean pages, social previews and sitemaps generated for every post.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editor -->
+    <section class="sk-section">
+      <div class="sk-wrap">
+        <div class="sk-split">
+          <div class="sk-reveal">
+            <span class="sk-eyebrow">The editor</span>
+            <h2 class="sk-h2">Edit right on the page.</h2>
+            <p class="sk-lead">Click any text to rewrite it, drag sections into place and preview on phone with one switch. No code, no plugins, no updates to install.</p>
+            <ul class="sk-list"><li>Live preview on desktop, tablet and phone</li><li>Undo history and draft pages</li><li>AI helper to tighten your bio and project write-ups</li></ul>
+          </div>
+          <div class="ec-editor sk-reveal" aria-label="Example of the Eclipsio editor">
+            <div class="top"><span>maya.eclipsio.site</span><b>● Published</b></div>
+            <div class="body">
+              <div class="side"><span>Hero</span><span class="on">About</span><span>Case studies</span><span>Newsletter</span><span>Contact</span></div>
+              <div class="canvas">
+                <h4 class="sel">I design calm, useful products.</h4>
+                <div class="ln" style="width:85%"></div><div class="ln" style="width:65%"></div>
+                <div class="row"><span></span><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="sk-section alt">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal"><span class="sk-eyebrow">How it works</span><h2 class="sk-h2">Live tonight, in three steps.</h2></div>
+        <div class="sk-steps">
+          <div class="sk-step sk-reveal"><h3>Pick a template</h3><p>Choose a starting point for your craft. Import your LinkedIn, Dribbble or GitHub to fill it in automatically.</p></div>
+          <div class="sk-step sk-reveal"><h3>Make it yours</h3><p>Adjust fonts, colours and sections, add your best work and write a bio with the AI helper.</p></div>
+          <div class="sk-step sk-reveal"><h3>Publish &amp; grow</h3><p>Go live on your domain, collect subscribers and take bookings from the same site.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stories -->
+    <section class="sk-section" id="members">
+      <div class="sk-wrap">
+        <div class="sk-head center sk-reveal"><span class="sk-eyebrow">Creators on Eclipsio</span><h2 class="sk-h2">Small sites. Big outcomes.</h2></div>
+        <div class="sk-grid c3">
+          <figure class="sk-card sk-quote sk-reveal" style="margin:0"><p>“My old portfolio took a weekend to update. Now I add a case study between meetings — and I booked two clients from it last month.”</p><footer><span class="sk-avatar">MR</span><span><b>Maya</b>Product designer</span></footer></figure>
+          <figure class="sk-card sk-quote sk-reveal" style="margin:0"><p>“The GitHub block keeps my projects current by itself. Recruiters actually read the site instead of skimming a PDF.”</p><footer><span class="sk-avatar">AK</span><span><b>Arjun</b>Backend developer</span></footer></figure>
+          <figure class="sk-card sk-quote sk-reveal" style="margin:0"><p>“Newsletter, paid coaching calls and my blog in one place. I cancelled three subscriptions the week I moved.”</p><footer><span class="sk-avatar">LS</span><span><b>Lena</b>Writer &amp; coach</span></footer></figure>
+        </div>
+        <div class="sk-stats sk-reveal" style="margin-top:72px">
+          <div class="sk-stat"><b data-count="120" data-suffix="k+">0</b><span>sites published</span></div>
+          <div class="sk-stat"><b data-count="40" data-suffix="+">0</b><span>templates</span></div>
+          <div class="sk-stat"><b data-count="0.8" data-suffix="s">0</b><span>average page load</span></div>
+          <div class="sk-stat"><b data-count="4.9" data-suffix="/5">0</b><span>creator rating</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="sk-section alt" id="pricing">
+      <div class="sk-wrap">
+        <div class="sk-head center sk-reveal"><span class="sk-eyebrow">Pricing</span><h2 class="sk-h2">Free to start. Simple when you grow.</h2></div>
+        <div class="sk-grid c3">
+          <div class="sk-card sk-price sk-reveal"><h3>Free</h3><p>Everything you need to get online.</p><div class="amt">$0</div>
+            <ul class="sk-list"><li>eclipsio.site address</li><li>All templates</li><li>Up to 3 projects</li></ul><a class="sk-btn ghost" href="#start">Start free</a></div>
+          <div class="sk-card sk-price featured sk-reveal"><span class="tag">Most popular</span><h3>Pro</h3><p>Your domain, unlimited work, newsletter.</p><div class="amt">$9<small> / month</small></div>
+            <ul class="sk-list"><li>Custom domain + SSL</li><li>Unlimited projects &amp; pages</li><li>Newsletter up to 2,000 subscribers</li><li>Analytics</li></ul><a class="sk-btn primary" href="#start">Go Pro</a></div>
+          <div class="sk-card sk-price sk-reveal"><h3>Studio</h3><p>Sell your time and products.</p><div class="amt">$24<small> / month</small></div>
+            <ul class="sk-list"><li>Bookings &amp; payments (0% fee)</li><li>Unlimited subscribers</li><li>Password-protected case studies</li><li>Priority support</li></ul><a class="sk-btn ghost" href="#start">Choose Studio</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sk-section" id="journal">
+      <div class="sk-wrap">
+        <div class="sk-head center sk-reveal"><span class="sk-eyebrow">FAQ</span><h2 class="sk-h2">Good questions.</h2></div>
+        <div class="sk-faq sk-reveal">
+          <details open><summary>Do I need to know how to code?</summary><p>No. Everything is edited visually. Developers can add custom code blocks if they want to.</p></details>
+          <details><summary>Can I bring my existing domain?</summary><p>Yes. Pro and Studio plans connect any domain you own; we walk you through the DNS settings and issue SSL automatically.</p></details>
+          <details><summary>What happens if I cancel?</summary><p>Your site drops to the Free plan and stays online. You can export your content as Markdown and images at any time.</p></details>
+          <details><summary>Do you take a cut of my sales?</summary><p>Studio has a 0% platform fee — you only pay the payment provider's standard processing fee.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="sk-section" id="start" style="padding-top:0">
+      <div class="sk-wrap">
+        <div class="sk-cta sk-reveal">
+          <span class="sk-eyebrow">Shine brighter</span>
+          <h2 class="sk-h2">Claim your name before someone else does.</h2>
+          <div class="sk-row" style="justify-content:center">
+            <form class="sk-news" data-demo-form="Nice choice! On a real site, your name would now be reserved.">
+              <input type="text" required placeholder="yourname" aria-label="Your site name" /><button class="sk-btn primary" type="submit">Claim .eclipsio.site</button>
+            </form>
+          </div>
+          <p class="sk-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sk-footer">
+      <div class="sk-wrap">
+        <div class="sk-footer-grid">
+          <div><h4>Eclipsio</h4><p style="color:var(--sk-mut);max-width:300px">Personal websites for people who make things.</p></div>
+          <div><h4>Product</h4><ul><li><a href="#showcase">Templates</a></li><li><a href="#work">Features</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+          <div><h4>Community</h4><ul><li><a href="#members">Creators</a></li><li>Showcase</li><li>Journal</li></ul></div>
+          <div><h4>Company</h4><ul><li>About</li><li>Help center</li><li>Privacy</li></ul></div>
+        </div>
+        <div class="sk-footer-bottom"><span>© <span data-year></span> Eclipsio</span><span class="sk-concept">Concept website designed &amp; built by BLuxury Tech</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <template id="ec-logo">
+    <div class="mr-[calc(56*var(--u))] flex flex-none items-center gap-[calc(34*var(--u)*0.4)] text-[#8b8b90] max-md:mr-[34px] max-md:gap-2.5">
+      <svg viewBox="0 0 24 24" class="lg-ic h-[calc(34*var(--u))] w-[calc(34*var(--u))] flex-none max-md:h-[22px] max-md:w-[22px]"></svg>
+      <span class="ec-poppins whitespace-nowrap text-[calc(17.5*var(--u))] font-semibold tracking-[-0.01em] max-md:text-[14px]"></span>
+    </div>
+  </template>
+
+  <script>
+    (function () {
+      var LOGOS = [
+        ["Layers", '<path d="M12 3 3 7.5 12 12l9-4.5L12 3Z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 17 9 4.5 9-4.5"/>'],
+        ["Circooles", '<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>'],
+        ["Quotient", '<circle cx="12" cy="12" r="8"/><path d="m14.6 14.6 4.6 4.6"/>'],
+        ["Hourglass", '<path d="M7 3h10M7 21h10"/><path d="M8 3v3l4 5 4-5V3"/><path d="M8 21v-3l4-5 4 5v3"/>'],
+        ["Catalog", '<rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>']
+      ];
+      // Two copies so the strip can loop seamlessly (second copy hidden from screen readers)
+      var track = document.getElementById("ec-track");
+      var tpl = document.getElementById("ec-logo");
+      LOGOS.concat(LOGOS).forEach(function (l, i) {
+        var node = tpl.content.firstElementChild.cloneNode(true);
+        node.querySelector("svg").innerHTML = l[1];
+        node.querySelector("span").textContent = l[0];
+        if (i >= LOGOS.length) node.setAttribute("aria-hidden", "true");
+        track.appendChild(node);
+      });
+
+      // Video fades in over the still plate once it actually plays (skipped for reduced motion)
+      var video = document.getElementById("ec-video");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        video.remove();
+      } else {
+        video.addEventListener("playing", function () { video.classList.replace("opacity-0", "opacity-100"); });
+        var p = video.play();
+        if (p && p.catch) p.catch(function () {});
+      }
+
+      // Mobile menu
+      var btn = document.getElementById("ec-menu-btn");
+      var menu = document.getElementById("ec-menu");
+      var l1 = document.getElementById("ec-l1"), l2 = document.getElementById("ec-l2");
+      function setOpen(v) {
+        menu.hidden = !v;
+        btn.setAttribute("aria-expanded", String(v));
+        btn.setAttribute("aria-label", v ? "Close menu" : "Open menu");
+        l1.className = "absolute left-0 h-[1.7px] w-full rounded bg-white transition-transform duration-300 " + (v ? "top-[5px] rotate-45" : "top-[2px]");
+        l2.className = "absolute left-0 h-[1.7px] w-full rounded bg-white transition-transform duration-300 " + (v ? "top-[5px] -rotate-45" : "top-[9px]");
+      }
+      btn.addEventListener("click", function () { setOpen(menu.hidden); });
+      document.addEventListener("sk:navigate", function () { if (!menu.hidden) setOpen(false); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !menu.hidden) { e.stopImmediatePropagation(); setOpen(false); } }, true);
+    })();
+  </script>
+  <script src="site-kit.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

@@ -1,0 +1,702 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>OKTA/9 — BLuxury Tech Portfolio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter+Tight:wght@500&family=Tinos&display=swap" />
+  <style>
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html, body { background:var(--bg, #e2e4e8); }
+    body { overflow-x:hidden; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'IBM Plex Mono', ui-monospace, monospace; color:#111; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; user-select:none; -webkit-user-select:none; }
+    button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; }
+
+    .pill{ height:35px; padding:0 17px; background:#fff; border-radius:4px; font-size:13px; text-transform:uppercase; letter-spacing:.03em; white-space:nowrap; display:flex; align-items:center;
+      clip-path:polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px)); transition:background .18s ease; }
+    a.pill{ color:inherit; text-decoration:none; }
+    .pill:hover{ background:#f6f6f7; }
+
+    @keyframes hsPing{ 0%{ transform:scale(.6); opacity:.85; } 100%{ transform:scale(1.5); opacity:0; } }
+    .tip{ clip-path:inset(0 100% 0 0); transition:clip-path .45s cubic-bezier(.65,0,.25,1); }
+    .hs:hover .tip{ clip-path:inset(0); }
+
+    #wrap{ position:relative; height:100vh; height:100svh; overflow:hidden; background:var(--bg, #e2e4e8); }
+    #art{ position:absolute; width:1500px; height:1000px; transform-origin:0 0; }
+    .mask-x{ -webkit-mask-image:linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image:linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+    .conn{ stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset .35s ease; }
+    .front .conn{ stroke-dashoffset:0; transition-duration:.7s; }
+
+    .hs-dot{ position:relative; width:22px; height:22px; transform:scale(0); transition:transform .35s cubic-bezier(.3,1.6,.5,1) 0s; }
+    .show-hs .hs-dot{ transform:scale(1); }
+    .acc-body{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .45s cubic-bezier(.65,0,.25,1); }
+    .acc-body.open{ grid-template-rows:1fr; }
+    .size-btn{ position:relative; z-index:2; height:36px; font-size:13px; letter-spacing:.03em; background:var(--chip); color:#111; }
+    .size-btn.on{ background:transparent; color:#fff; }
+    .po-label{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; transition:transform .45s cubic-bezier(.65,0,.25,1); }
+    .look-btn canvas{ filter:grayscale(1); opacity:.7; transition:filter .3s ease, opacity .3s ease; }
+    .look-btn.on canvas{ filter:none; opacity:1; }
+    .look-btn .corner{ display:none; position:absolute; width:7px; height:7px; }
+    .look-btn.on .corner{ display:block; }
+  </style>
+  <link rel="stylesheet" href="site-kit.css" />
+</head>
+<body data-num="01" data-title="OKTA/9" data-accent="#0B6E3C">
+  <div id="wrap">
+    <div id="art">
+      <div style="position:absolute;left:28px;top:18px;font-family:'Inter Tight',sans-serif;font-weight:500;font-size:27px;letter-spacing:-.01em;line-height:1">OKTA/9</div>
+      <div style="position:absolute;left:28px;top:54px;font-size:11px;letter-spacing:.03em;color:var(--ink)">HOME &gt; SHOP &gt; COATS &amp; JACKETS</div>
+
+      <div style="position:absolute;left:50%;top:16px;transform:translateX(-50%);display:flex;gap:6px">
+        <a class="pill" href="#shop">Shop</a><a class="pill" href="#details">Collections</a><a class="pill" href="#explore">Explore</a>
+      </div>
+
+      <div class="pill" style="position:absolute;right:28px;top:16px;gap:12px;padding:0 17px">
+        <svg width="16" height="16" viewBox="0 0 22 22" fill="none" stroke="#111" stroke-width="2.6" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M14.2 14.2 20 20" stroke-linecap="round"/></svg>
+        <button style="letter-spacing:.03em">Log in</button>
+        <button id="bag" style="letter-spacing:.03em;display:flex;align-items:center">Bag/<b id="count" style="font-weight:500;display:inline-block">0</b></button>
+      </div>
+
+      <!-- connector lines (drawn when the model faces front) -->
+      <svg id="conns" width="1500" height="1000" viewBox="0 0 1500 1000" style="position:absolute;left:0;top:0;pointer-events:none;z-index:5">
+        <path class="conn" d="M438 395H562L592 362H618" fill="none" stroke="#fff" stroke-width="2" pathLength="1"/>
+        <path class="conn" d="M1105 600H962L937 478H900" fill="none" stroke="#fff" stroke-width="2" pathLength="1"/>
+      </svg>
+
+      <!-- turntable -->
+      <div id="stage" style="position:absolute;left:480px;top:70px;width:540px;height:960px;cursor:grab;touch-action:none;z-index:10">
+        <video id="vid" class="mask-x" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261107_112151_ae5c9a8f-07da-4b83-8dd8-47c762a5dfc0.mp4"
+          muted playsinline loop autoplay preload="auto" crossorigin="anonymous"
+          style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block"></video>
+        <canvas id="cv" class="mask-x" width="1080" height="1920" style="position:absolute;inset:0;width:100%;height:100%"></canvas>
+        <div id="hotspots"></div>
+
+        <div style="position:absolute;left:0;right:0;bottom:62px;display:flex;flex-direction:column;align-items:center;pointer-events:none">
+          <div style="font-size:11px;letter-spacing:.06em;color:var(--mute);text-transform:uppercase">Drag to rotate</div>
+          <div style="position:relative;width:120px;height:1px;background:var(--line);margin-top:8px">
+            <div id="dot" style="position:absolute;top:-3px;left:0%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--ink)"></div>
+          </div>
+          <div id="deg" style="margin-top:8px;font-size:11px;letter-spacing:.06em;color:var(--ink)">000°</div>
+        </div>
+      </div>
+
+      <!-- info card -->
+      <div style="position:absolute;left:18px;top:300px;width:420px;background:#fff;padding:36px 28px 26px 38px;z-index:20;
+        clip-path:polygon(0 0, 130px 0, 140px 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 290px) calc(100% - 8px), calc(100% - 300px) 100%, 10px 100%, 10px 120px, 0 112px)">
+        <h1 style="font-size:13px;text-transform:uppercase;letter-spacing:.05em;line-height:1.45;font-weight:400">The contour lines<br />metallic puffer</h1>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px">
+          <span style="font-size:13px">€ 1.120</span>
+          <span style="font-size:11px;background:var(--chip);padding:2px 4px;letter-spacing:.03em">PRE-ORDER</span>
+        </div>
+        <div id="accordion" style="margin-top:22px"></div>
+      </div>
+
+      <!-- buy card -->
+      <div style="position:absolute;left:1105px;top:385px;width:375px;background:#fff;padding:30px 26px 26px;z-index:20;
+        clip-path:polygon(0 8px, 265px 8px, 275px 0, 100% 0, 100% calc(100% - 8px), 300px calc(100% - 8px), 290px 100%, 10px 100%, 10px calc(100% - 40px), 0 calc(100% - 48px))">
+        <div style="font-size:13px;letter-spacing:.05em;text-transform:uppercase">SIZE</div>
+        <div id="sizes" style="position:relative;display:grid;grid-template-columns:repeat(3, 1fr);gap:6px;margin-top:8px">
+          <div id="hl" style="position:absolute;top:0;height:36px;left:0;width:0;background:#111;z-index:1"></div>
+        </div>
+        <div style="margin-top:12px;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--mute);line-height:1.5">
+          Model is 172 cm &amp; wears size M/L. <span style="color:var(--ink);text-decoration:underline">Size guide</span>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:22px">
+          <button id="save" style="width:62px;height:36px;background:#111;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.03em;transition:background .25s ease">Save</button>
+          <button id="preorder" style="position:relative;flex:1;height:36px;background:#111;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.03em;overflow:hidden">
+            <span id="po-a" class="po-label" style="transform:translateY(0)">Pre-order</span>
+            <span id="po-b" class="po-label" style="transform:translateY(100%)">Added to bag</span>
+          </button>
+        </div>
+        <div style="margin-top:12px;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:var(--mute);line-height:1.5">
+          Pay in 3 instalments at checkout. <span style="color:var(--ink);text-decoration:underline">Learn more</span>
+        </div>
+      </div>
+
+      <!-- looks (front / back thumbnails) -->
+      <div id="looks" style="position:absolute;left:38px;top:790px;display:flex;gap:8px"></div>
+    </div>
+  </div>
+
+  <!-- ================= FULL SITE ================= -->
+  <div class="sk" id="site">
+    <style>
+      .sk{--sk-bg:var(--bg,#e2e4e8);--sk-bg-2:#eceef1;--sk-fg:#111;--sk-mut:#5d636c;--sk-line:rgba(0,0,0,.1);
+          --sk-card:#fff;--sk-accent:#111;--sk-accent-ink:#fff;--sk-radius:4px;--sk-head-weight:500;
+          --sk-font:'IBM Plex Mono',ui-monospace,monospace;--sk-font-head:'Inter Tight',sans-serif;--sk-head-track:-.02em;
+          user-select:text;-webkit-user-select:text}
+      .sk .sk-h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+      .sk .sk-eyebrow{color:var(--sk-mut);font-weight:500;letter-spacing:.06em}
+      .sk .sk-card{clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));border:0}
+      .sk .sk-btn{border-radius:0;text-transform:uppercase;letter-spacing:.04em;font-size:.82rem;height:42px}
+      .sk p,.sk li{font-size:.9rem}
+      .ok-specs{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+      .ok-table{width:100%;border-collapse:collapse;font-size:.85rem}
+      .ok-table th,.ok-table td{padding:12px 0;border-bottom:1px solid var(--sk-line);text-align:left;vertical-align:top}
+      .ok-table th{width:42%;color:var(--sk-mut);font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:.75rem}
+      .ok-meter{display:flex;gap:4px;margin-top:6px}.ok-meter i{width:22px;height:6px;background:#d6d8dc}.ok-meter i.on{background:#111}
+      .ok-look{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+      .ok-prod{background:#fff;padding:16px;clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px))}
+      .ok-prod .sw{aspect-ratio:1;margin-bottom:14px;display:grid;place-items:center;background:#f1f2f4}
+      .ok-prod .sw svg{width:62%;height:62%;fill:none;stroke:#111;stroke-width:1.3}
+      .ok-prod .sw canvas{width:100%;height:100%;object-fit:cover}
+      .ok-prod h3{font-family:'IBM Plex Mono',monospace;font-size:.78rem;font-weight:500;text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px}
+      .ok-prod .row{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;color:var(--sk-mut)}
+      .ok-prod .dots{display:flex;gap:5px}.ok-prod .dots i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+      .ok-size{width:100%;border-collapse:collapse;background:#fff;font-size:.85rem}
+      .ok-size th,.ok-size td{padding:14px 16px;border-bottom:1px solid var(--sk-line);text-align:left}
+      .ok-size thead th{background:#111;color:#fff;font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:.75rem}
+      .ok-rev{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+      .ok-rev b{font-family:'Inter Tight',sans-serif;font-size:3rem;font-weight:500;letter-spacing:-.03em}
+      .ok-stars{letter-spacing:3px}
+      @media (max-width:960px){.ok-specs{grid-template-columns:1fr}.ok-look{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:620px){.ok-size{font-size:.78rem}.ok-size th,.ok-size td{padding:10px 8px}}
+    </style>
+
+    <!-- Details -->
+    <section class="sk-section" id="details">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal"><span class="sk-eyebrow">[ 01 ] Product details</span><h2 class="sk-h2">The contour lines metallic puffer</h2><p class="sk-lead">A liquid-silver shell printed edge to edge with a topographic map, so every panel shows a different ridge. Built for cold city mornings and long trailhead waits.</p></div>
+        <div class="ok-specs">
+          <div class="sk-grid c2">
+            <div class="sk-card sk-reveal"><h3>Two-way zip</h3><p>Silver two-way zip with a sculpted pull, up to a tall stand collar that seals out wind.</p></div>
+            <div class="sk-card sk-reveal"><h3>Contour print</h3><p>Topographic map printed edge to edge — no two jackets line up the same way.</p></div>
+            <div class="sk-card sk-reveal"><h3>Hand-warmer pockets</h3><p>Deep, fleece-lined pockets set high for hands-in-pockets wear, plus an inner phone sleeve.</p></div>
+            <div class="sk-card sk-reveal"><h3>Packable</h3><p>Folds into its own drawstring sack, about the size of a 1-litre bottle.</p></div>
+          </div>
+          <div class="sk-card sk-reveal">
+            <table class="ok-table">
+              <tr><th>Warmth</th><td>Rated to −10 °C<div class="ok-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></td></tr>
+              <tr><th>Weather</th><td>Water-repellent, PFC-free finish<div class="ok-meter" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></td></tr>
+              <tr><th>Weight</th><td>780 g (size M/L)</td></tr>
+              <tr><th>Fit</th><td>Boxy, cropped at the hip</td></tr>
+              <tr><th>Fill</th><td>80/20 recycled down, 650 fill power</td></tr>
+              <tr><th>Made in</th><td>Porto, Portugal</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete the look -->
+    <section class="sk-section alt" id="shop">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal"><span class="sk-eyebrow">[ 02 ] Drop 09 · Autumn/Winter</span><h2 class="sk-h2">Complete the look</h2></div>
+        <div class="ok-look">
+          <div class="ok-prod sk-reveal"><div class="sw"><canvas id="ok-thumb-front" width="300" height="300" aria-label="Metallic puffer, front"></canvas></div><h3>Contour puffer</h3><div class="row"><span>€ 1.120</span><span class="dots"><i style="background:#c9ccd1"></i><i style="background:#111"></i></span></div></div>
+          <div class="ok-prod sk-reveal"><div class="sw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 6h24l4 52H36l-4-34-4 34H16z"/><path d="M20 6h24v6H20zM22 30h6M36 30h6"/></svg></div><h3>Wide cargo trouser</h3><div class="row"><span>€ 340</span><span class="dots"><i style="background:#2b2d31"></i><i style="background:#6b6f66"></i></span></div></div>
+          <div class="ok-prod sk-reveal"><div class="sw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 40c0-14 8-26 18-26s18 12 18 26z"/><path d="M12 40h40v8H12zM32 14v-4"/><circle cx="32" cy="8" r="3"/></svg></div><h3>Ripstop beanie</h3><div class="row"><span>€ 85</span><span class="dots"><i style="background:#111"></i><i style="background:#c9ccd1"></i></span></div></div>
+          <div class="ok-prod sk-reveal"><div class="sw"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 44c10-2 16-10 18-20l10 2c2 6 8 10 16 12 6 1 8 4 8 8v4H6z"/><path d="M6 50h52M28 30l4 6M34 28l4 6"/></svg></div><h3>Trail runner 9</h3><div class="row"><span>€ 260</span><span class="dots"><i style="background:#e9eaec"></i><i style="background:#111"></i></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Size guide -->
+    <section class="sk-section" id="sizes">
+      <div class="sk-wrap">
+        <div class="sk-split">
+          <div class="sk-reveal">
+            <span class="sk-eyebrow">[ 03 ] Size guide</span>
+            <h2 class="sk-h2">Cut wide on purpose.</h2>
+            <p class="sk-lead">Model is 172 cm and wears M/L. Take your usual size for the intended oversized volume, or size down for a closer fit over a light layer.</p>
+          </div>
+          <div class="sk-reveal">
+            <table class="ok-size">
+              <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Sleeve</th></tr></thead>
+              <tbody>
+                <tr><td>XS/S</td><td>124 cm</td><td>64 cm</td><td>78 cm</td></tr>
+                <tr><td>M/L</td><td>132 cm</td><td>67 cm</td><td>81 cm</td></tr>
+                <tr><td>XL/2XL</td><td>140 cm</td><td>70 cm</td><td>84 cm</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Materials -->
+    <section class="sk-section alt" id="explore">
+      <div class="sk-wrap">
+        <div class="sk-head sk-reveal"><span class="sk-eyebrow">[ 04 ] Materials &amp; responsibility</span><h2 class="sk-h2">Made to be worn for ten winters.</h2></div>
+        <div class="sk-grid c3">
+          <div class="sk-card sk-reveal"><h3>Recycled shell</h3><p>100% recycled nylon from post-industrial waste, with a metallic coating that resists scuffs.</p></div>
+          <div class="sk-card sk-reveal"><h3>Certified down</h3><p>80/20 recycled down, cleaned and re-lofted, traceable to the batch on the label.</p></div>
+          <div class="sk-card sk-reveal"><h3>Free repairs</h3><p>Rips, zips and seams fixed free for the life of the jacket — send it back, we return it like new.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="sk-section" id="reviews">
+      <div class="sk-wrap">
+        <div class="sk-reveal ok-rev"><b>4.8</b><div><div class="ok-stars" aria-label="4.8 out of 5 stars">★★★★★</div><span style="color:var(--sk-mut);font-size:.85rem">Based on 214 reviews of Drop 08</span></div></div>
+        <div class="sk-grid c3">
+          <figure class="sk-card sk-quote sk-reveal" style="margin:0"><p>“Warmer than it looks and the print is even better in person. Took my usual M/L — roomy over a hoodie.”</p><footer><span class="sk-avatar">R</span><span><b>Rahul</b>Verified buyer · Mumbai</span></footer></figure>
+          <figure class="sk-card sk-quote sk-reveal" style="margin:0"><p>“Packs into nothing for travel. Got caught in sleet in Oslo and stayed completely dry.”</p><footer><span class="sk-avatar">I</span><span><b>Ingrid</b>Verified buyer · Oslo</span></footer></figure>
+          <figure class="sk-card sk-quote sk-reveal" style="margin:0"><p>“Sent my old one back for a zip repair after three winters. Came back in a week, free.”</p><footer><span class="sk-avatar">T</span><span><b>Tom</b>Verified buyer · London</span></footer></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="sk-section alt" id="faq">
+      <div class="sk-wrap">
+        <div class="sk-head center sk-reveal"><span class="sk-eyebrow">[ 05 ] Shipping &amp; returns</span><h2 class="sk-h2">Good to know</h2></div>
+        <div class="sk-faq sk-reveal">
+          <details open><summary>When will my pre-order ship?</summary><p>Drop 09 ships in 4–6 weeks. We'll email tracking the day it leaves Porto; you're only charged when it ships.</p></details>
+          <details><summary>Can I return it?</summary><p>Yes — free returns within 30 days of delivery, unworn with tags. Use the prepaid label in the box.</p></details>
+          <details><summary>Do you ship worldwide?</summary><p>We ship to 42 countries. Duties are included at checkout for the EU, UK, US and India, so there's nothing to pay on delivery.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Drop alerts -->
+    <section class="sk-section" id="collections">
+      <div class="sk-wrap">
+        <div class="sk-card sk-reveal" style="padding:clamp(28px,5vw,56px);text-align:center">
+          <span class="sk-eyebrow">Drop alerts</span>
+          <h2 class="sk-h2">Drop 10 lands in March.</h2>
+          <p class="sk-lead">Small runs sell out fast. Get one email the morning it goes live — nothing else.</p>
+          <form class="sk-news" style="margin:26px auto 0" data-demo-form="You're on the list. (Concept site — nothing was sent.)">
+            <input type="email" required placeholder="email@address" aria-label="Email address" /><button class="sk-btn primary" type="submit">Notify me</button>
+          </form>
+          <p class="sk-note"></p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="sk-footer">
+      <div class="sk-wrap">
+        <div class="sk-footer-grid">
+          <div><h4 style="font-family:'Inter Tight',sans-serif;font-size:1.4rem;text-transform:none;letter-spacing:-.01em">OKTA/9</h4><p style="color:var(--sk-mut);max-width:300px">Technical outerwear in small, numbered drops.</p></div>
+          <div><h4>Shop</h4><ul><li><a href="#shop">Drop 09</a></li><li><a href="#details">Outerwear</a></li><li><a href="#sizes">Size guide</a></li></ul></div>
+          <div><h4>Help</h4><ul><li><a href="#faq">Shipping &amp; returns</a></li><li><a href="#explore">Repairs</a></li><li>Contact</li></ul></div>
+          <div><h4>Follow</h4><ul><li>Instagram</li><li>Journal</li></ul></div>
+        </div>
+        <div class="sk-footer-bottom"><span>© <span data-year></span> OKTA/9</span><span class="sk-concept">Concept website designed &amp; built by BLuxury Tech</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var HOTSPOTS = [
+        { x: 0.47, y: 0.22, title: "Two-way zip", text: "Silver two-way zip with a sculpted pull, up to a tall stand collar." },
+        { x: 0.38, y: 0.285, title: "Contour print", text: "A topographic map printed edge to edge, so every panel shows a different ridge." },
+        { x: 0.63, y: 0.385, title: "Hand-warmer pockets", text: "Deep fleece-lined pockets set high for hands-in-pockets wear." }
+      ];
+      var ACCORDION = [
+        { label: "Description", text: "Oversized puffer jacket in a liquid-silver ripstop, printed all over with a topographic contour map. Stand collar, two-way zip and deep hand-warmer pockets. Boxy, cropped fit." },
+        { label: "Materials", text: "Shell: 100% recycled nylon with a metallic coating. Fill: 80/20 recycled down. Lining: 100% recycled polyester." },
+        { label: "Size guide", text: "XS/S: chest 124 cm. M/L: chest 132 cm. XL/2XL: chest 140 cm. Cut wide; take your usual size for the intended volume." },
+        { label: "Packaging", text: "Folded into a reusable drawstring sack and shipped in a recycled card box. No plastic." },
+        { label: "Shipping & returns", text: "Pre-orders ship in 4–6 weeks. Free returns within 30 days of delivery." }
+      ];
+      var SIZES = ["XS/S", "M/L", "XL/2XL"];
+      var easeInOutCubic = function (t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; };
+      var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+      var $ = function (id) { return document.getElementById(id); };
+
+      var art = $("art"), stage = $("stage"), vid = $("vid"), cv = $("cv");
+
+      /* ---------- layout: fit the 1500×1000 artboard to the window ---------- */
+      var K = 1;
+      function layout() {
+        K = Math.min(window.innerWidth / 1500, window.innerHeight / 1000);
+        art.style.left = window.innerWidth / 2 + "px";
+        art.style.top = window.innerHeight / 2 + "px";
+        art.style.transform = "scale(" + K + ") translate(-750px,-500px)";
+        placeHl(false);
+      }
+
+      /* ---------- hotspots ---------- */
+      var state = { front: false, dragging: false, added: false };
+      HOTSPOTS.forEach(function (hs, i) {
+        var d = document.createElement("div");
+        d.className = "hs";
+        d.style.cssText = "position:absolute;left:" + hs.x * 100 + "%;top:" + hs.y * 100 + "%;transform:translate(-50%,-50%);z-index:40";
+        d.innerHTML =
+          '<div class="hs-dot" data-i="' + i + '">' +
+            '<span style="position:absolute;inset:0;border-radius:50%;border:1px solid #fff;animation:hsPing 2.2s infinite;animation-delay:' + i * 0.3 + 's"></span>' +
+            '<span style="position:absolute;inset:0;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px rgba(0,0,0,.07), 0 4px 14px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:14px;line-height:1;color:#111">+</span>' +
+          "</div>" +
+          '<div class="tip" style="position:absolute;top:50%;transform:translateY(-50%);width:210px;background:#fff;padding:12px 14px;font-size:11px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.10);' + (hs.x > 0.5 ? "left:30px" : "right:30px") + '">' +
+            '<div style="text-transform:uppercase;font-weight:500;margin-bottom:4px"></div><div style="color:var(--mute)"></div>' +
+          "</div>";
+        var tip = d.querySelector(".tip");
+        tip.children[0].textContent = hs.title;
+        tip.children[1].textContent = hs.text;
+        $("hotspots").appendChild(d);
+      });
+      function syncFront() {
+        var visible = state.front && !state.dragging && !state.added;
+        art.classList.toggle("front", state.front);
+        stage.classList.toggle("show-hs", visible);
+        Array.prototype.forEach.call(document.querySelectorAll(".hs-dot"), function (el) {
+          el.style.transitionDelay = visible ? el.getAttribute("data-i") * 0.08 + "s" : "0s";
+        });
+      }
+
+      /* ---------- accordion ---------- */
+      var openRow = 0;
+      var acc = $("accordion");
+      ACCORDION.forEach(function (row, i) {
+        var w = document.createElement("div");
+        w.innerHTML =
+          '<button style="display:flex;align-items:center;justify-content:space-between;width:100%;font-size:13px;text-transform:uppercase;letter-spacing:.03em;padding:8px 0"><span></span><span class="sign"></span></button>' +
+          '<div class="acc-body"><div style="overflow:hidden"><p style="font-family:Tinos, serif;font-size:15.5px;line-height:1.38;padding:4px 0 12px;color:var(--ink)"></p></div></div>';
+        w.querySelector("button span").textContent = row.label;
+        w.querySelector("p").textContent = row.text;
+        w.querySelector("button").addEventListener("click", function () { openRow = openRow === i ? -1 : i; renderAcc(); });
+        acc.appendChild(w);
+      });
+      function renderAcc() {
+        Array.prototype.forEach.call(acc.children, function (w, i) {
+          var open = openRow === i;
+          w.querySelector(".sign").textContent = open ? "[−]" : "[+]";
+          w.querySelector(".acc-body").classList.toggle("open", open);
+        });
+      }
+      renderAcc();
+
+      /* ---------- sizes with sliding highlight ---------- */
+      var size = 1, hl = $("hl"), sizeBtns = [];
+      SIZES.forEach(function (s, i) {
+        var b = document.createElement("button");
+        b.className = "size-btn";
+        b.textContent = s;
+        b.addEventListener("click", function () { size = i; renderSizes(); placeHl(true); });
+        $("sizes").appendChild(b);
+        sizeBtns.push(b);
+      });
+      function renderSizes() { sizeBtns.forEach(function (b, i) { b.classList.toggle("on", i === size); }); }
+      function placeHl(animate) {
+        var el = sizeBtns[size];
+        if (!el) return;
+        hl.style.transition = animate ? "left .45s cubic-bezier(.65,0,.25,1), width .45s cubic-bezier(.65,0,.25,1)" : "none";
+        hl.style.left = el.offsetLeft + "px";
+        hl.style.width = el.offsetWidth + "px";
+      }
+      renderSizes();
+
+      /* ---------- save ---------- */
+      var saved = false;
+      $("save").addEventListener("click", function () {
+        saved = !saved;
+        this.textContent = saved ? "Saved" : "Save";
+        this.style.background = saved ? "#3a3d44" : "#111";
+      });
+
+      /* ---------- looks thumbnails ---------- */
+      var look = 0, thumbs = [], lookBtns = [];
+      var CORNERS = [
+        "left:-3px;top:-3px;border-top:1.5px solid #111;border-left:1.5px solid #111",
+        "right:-3px;top:-3px;border-top:1.5px solid #111;border-right:1.5px solid #111",
+        "left:-3px;bottom:-3px;border-bottom:1.5px solid #111;border-left:1.5px solid #111",
+        "right:-3px;bottom:-3px;border-bottom:1.5px solid #111;border-right:1.5px solid #111"
+      ];
+      [0, 1].forEach(function (i) {
+        var b = document.createElement("button");
+        b.className = "look-btn";
+        b.style.cssText = "position:relative;width:56px;height:56px;display:block";
+        b.innerHTML = '<canvas width="96" height="96" style="width:56px;height:56px;display:block"></canvas>' +
+          CORNERS.map(function (c) { return '<span class="corner" style="' + c + '"></span>'; }).join("");
+        b.addEventListener("click", function () { look = i; renderLooks(); spinTo(i * 0.5); });
+        $("looks").appendChild(b);
+        thumbs.push(b.querySelector("canvas"));
+        lookBtns.push(b);
+      });
+      function renderLooks() { lookBtns.forEach(function (b, i) { b.classList.toggle("on", i === look); }); }
+      renderLooks();
+
+      layout();
+      window.addEventListener("resize", layout);
+      setTimeout(function () { placeHl(false); }, 30);
+      if (document.fonts) document.fonts.ready.then(function () { placeHl(false); });
+
+      /* ================= turntable engine ================= */
+      var frames = [], NFr = 1, ang = 0, vel = 0, idle = 0, dragging = false, tween = null;
+      var lastDrawn = -1, pending = null, decoding = false, ready = false, fallback = false, frontThumb = null;
+      var drag = { x: 0, t: 0, v: 0 };
+
+      function drawCover(img) {
+        var ctx = cv.getContext("2d"), cw = cv.width, ch = cv.height, iw = img.width || 1, ih = img.height || 1;
+        var s = Math.max(cw / iw, ch / ih), dw = iw * s, dh = ih * s;
+        ctx.clearRect(0, 0, cw, ch);
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+      }
+      function drawThumb(c, blob) {
+        if (!c || !blob) return Promise.resolve();
+        return createImageBitmap(blob).then(function (bmp) {
+          var ctx = c.getContext("2d"), fw = bmp.width, fh = bmp.height, side = fw * 0.62;
+          ctx.clearRect(0, 0, c.width, c.height);
+          ctx.drawImage(bmp, (fw - side) / 2, fh * 0.07, side, side, 0, 0, c.width, c.height);
+          if (bmp.close) bmp.close();
+        }).catch(function () {});
+      }
+      function blobToDataURL(blob) {
+        return new Promise(function (res) {
+          if (!blob) return res(null);
+          var fr = new FileReader();
+          fr.onload = function () { res(fr.result); };
+          fr.onerror = function () { res(null); };
+          fr.readAsDataURL(blob);
+        });
+      }
+
+      // decode/paint one frame at a time
+      function paint() {
+        decoding = true;
+        (function next() {
+          if (pending === null) { decoding = false; return; }
+          var idx = pending; pending = null;
+          var blob = frames[idx];
+          if (!blob) return next();
+          createImageBitmap(blob).then(function (bmp) {
+            drawCover(bmp); lastDrawn = idx; if (bmp.close) bmp.close();
+          }).catch(function () {}).then(next);
+        })();
+      }
+      function show() {
+        if (!ready || NFr < 2) return;
+        if (fallback) {
+          // graceful degradation — seek the live video instead
+          var d = vid.duration || 10.04;
+          var i = ((Math.round(ang * NFr) % NFr) + NFr) % NFr;
+          var t = (i / NFr) * d;
+          if (Math.abs(vid.currentTime - t) > 0.03) { try { vid.currentTime = t; } catch (e) {} }
+          return;
+        }
+        var idx = ((Math.round(ang * NFr) % NFr) + NFr) % NFr;
+        if (idx === lastDrawn && pending === null) return;
+        pending = idx;
+        if (decoding) return;
+        paint();
+      }
+      function spinTo(a) {
+        var d = a - ang;
+        d = d - Math.round(d);
+        tween = { from: ang, to: ang + d, start: performance.now(), dur: 900 + Math.abs(d) * 900 };
+        vel = 0; idle = 0;
+      }
+
+      var last = performance.now(), dot = $("dot"), deg = $("deg");
+      function loop(now) {
+        var dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+        last = now;
+        if (tween) {
+          var p = Math.min(1, (now - tween.start) / tween.dur);
+          ang = tween.from + (tween.to - tween.from) * easeInOutCubic(p);
+          if (p >= 1) { tween = null; vel = 0; }
+        } else if (!dragging) {
+          idle += dt;
+          var auto = idle > 3;
+          var target = auto ? 0.045 : 0, rate = auto ? 0.8 : 2.2;
+          vel += (target - vel) * Math.min(1, dt * rate);
+          ang += vel * dt;
+        }
+        show();
+        var f = ((ang % 1) + 1) % 1;
+        deg.textContent = String(Math.round(f * 360)).padStart(3, "0") + "°";
+        dot.style.left = f * 100 + "%";
+        var front = Math.min(f, 1 - f) < 0.035 && !dragging && !tween && Math.abs(vel) < 0.02;
+        if (front !== state.front) { state.front = front; syncFront(); }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      // capture every frame of the turntable clip into a cache
+      function capture() {
+        var dur = vid.duration;
+        if (!dur || !isFinite(dur) || dur <= 0) return Promise.resolve();
+        var NF = Math.max(2, Math.round(dur * 24));
+        var vw = vid.videoWidth || 732, vh = vid.videoHeight || 1296;
+        var W = Math.min(720, vw), H = Math.round((W * vh) / vw);
+        var off = document.createElement("canvas");
+        off.width = W; off.height = H;
+        var octx = off.getContext("2d");
+
+        // page background = the clip's own backdrop
+        try {
+          octx.drawImage(vid, 0, 0, W, H);
+          var px = octx.getImageData(6, 6, 1, 1).data;
+          var c = "rgb(" + px[0] + "," + px[1] + "," + px[2] + ")";
+          document.documentElement.style.setProperty("--bg", c);
+        } catch (e) { /* tainted — keep default */ }
+
+        var fr = new Array(NF).fill(null), inflight = 0;
+        function grab() {
+          inflight++;
+          try { octx.drawImage(vid, 0, 0, W, H); } catch (e) { inflight--; return Promise.resolve(null); }
+          return new Promise(function (res) {
+            try { off.toBlob(function (b) { inflight--; res(b); }, "image/jpeg", 0.88); }
+            catch (e) { inflight--; res(null); }
+          });
+        }
+        var finished = false;
+        function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+        function finish() {
+          if (finished) return Promise.resolve();
+          finished = true;
+          return wait(150).then(function drain(guard) {
+            guard = guard || 0;
+            if (inflight > 0 && guard < 250) return wait(20).then(function () { return drain(guard + 1); });
+          }).then(function () {
+            // fill gaps from a neighbouring frame
+            for (var i = 0; i < NF; i++) {
+              if (fr[i]) continue;
+              for (var d = 1; d < NF; d++) {
+                if (i - d >= 0 && fr[i - d]) { fr[i] = fr[i - d]; break; }
+                if (i + d < NF && fr[i + d]) { fr[i] = fr[i + d]; break; }
+              }
+            }
+            fr.pop(); // last frame equals the first
+            if (fr.filter(Boolean).length < 2) throw new Error("no frames captured");
+            frames = fr; NFr = fr.length; ready = true;
+            vid.style.display = "none";
+            var backIdx = Math.round(0.5 * fr.length) % fr.length;
+            return drawThumb(thumbs[0], fr[0])
+              .then(function () { return drawThumb(thumbs[1], fr[backIdx]); })
+              .then(function () { return drawThumb(document.getElementById("ok-thumb-front"), fr[0]); })
+              .then(function () { return blobToDataURL(fr[0]); })
+              .then(function (u) { frontThumb = u; lastDrawn = -1; show(); });
+          });
+        }
+
+        if (typeof vid.requestVideoFrameCallback === "function") {
+          vid.loop = false;
+          vid.currentTime = 0;
+          var onFrame = function (_now, meta) {
+            var i = Math.round(meta.mediaTime * 24);
+            if (i >= 0 && i < NF && !fr[i]) grab().then(function (b) { if (b) fr[i] = b; });
+            if (!vid.ended) vid.requestVideoFrameCallback(onFrame);
+          };
+          return new Promise(function (resolve, reject) {
+            vid.addEventListener("ended", function () { finish().then(resolve, reject); }, { once: true });
+            vid.requestVideoFrameCallback(onFrame);
+            var p = vid.play(); if (p && p.catch) p.catch(function () {});
+            // Browsers pause muted video while it's scrolled off-screen (and give no frames),
+            // then resume it on return. So the 30s safety finish only counts while the hero is visible.
+            var heroVisible = true, visibleMs = 0, lastTick = performance.now();
+            if ("IntersectionObserver" in window) {
+              new IntersectionObserver(function (en) { heroVisible = en[0].isIntersecting; }).observe(document.getElementById("wrap"));
+            }
+            (function guard() {
+              if (finished) return;
+              var now = performance.now();
+              if (heroVisible) visibleMs += now - lastTick;
+              lastTick = now;
+              if (visibleMs >= 30000) { finish().then(resolve, reject); return; }
+              setTimeout(guard, 1000);
+            })();
+          });
+        }
+        // seek-through fallback
+        vid.pause(); vid.loop = false;
+        var chain = Promise.resolve();
+        for (var i = 0; i < NF; i++) {
+          (function (i) {
+            chain = chain.then(function () {
+              return new Promise(function (res) {
+                var onSeek = function () { vid.removeEventListener("seeked", onSeek); res(); };
+                vid.addEventListener("seeked", onSeek);
+                try { vid.currentTime = i / 24; } catch (e) { vid.removeEventListener("seeked", onSeek); res(); }
+              }).then(grab).then(function (b) { if (b) fr[i] = b; });
+            });
+          })(i);
+        }
+        return chain.then(finish);
+      }
+      function start() {
+        // Product thumbnail lower on the page: use the first video frame right away
+        try {
+          var okc = document.getElementById("ok-thumb-front");
+          if (okc && vid.videoWidth) {
+            var fw = vid.videoWidth, fh = vid.videoHeight, side = fw * 0.62;
+            okc.getContext("2d").drawImage(vid, (fw - side) / 2, fh * 0.07, side, side, 0, 0, okc.width, okc.height);
+          }
+        } catch (e) { /* cross-origin frame — thumbnail fills in after capture */ }
+        capture().catch(function () {
+          // fall back to scrubbing the live video element
+          fallback = true; ready = true;
+          NFr = Math.max(2, Math.round((vid.duration || 10.04) * 24) - 1);
+          try { vid.pause(); } catch (e) {}
+        });
+      }
+      if (vid.readyState >= 2) start(); else vid.addEventListener("loadeddata", start, { once: true });
+      // if CORS blocks the fetch, retry without the attribute
+      vid.addEventListener("error", function () {
+        if (vid.hasAttribute("crossorigin")) { vid.removeAttribute("crossorigin"); try { vid.load(); } catch (e) {} }
+      });
+      window.addEventListener("pointermove", function () { idle = 0; });
+      window.addEventListener("pointerdown", function () { idle = 0; });
+
+      /* ---------- drag to rotate ---------- */
+      function setDragging(v) { dragging = v; state.dragging = v; stage.style.cursor = v ? "grabbing" : "grab"; syncFront(); }
+      stage.addEventListener("pointerdown", function (e) {
+        try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+        setDragging(true); tween = null; vel = 0; idle = 0;
+        drag = { x: e.clientX, t: performance.now(), v: 0 };
+      });
+      stage.addEventListener("pointermove", function (e) {
+        idle = 0;
+        if (!dragging) return;
+        var now = performance.now(), dx = e.clientX - drag.x, dt = Math.max(8, now - drag.t);
+        ang += -dx / K / 900;
+        var inst = ((-dx / dt) * 1000) / (K * 900);
+        drag.v = inst * 0.6 + drag.v * 0.4;
+        drag.x = e.clientX; drag.t = now;
+      });
+      function endDrag() {
+        if (!dragging) return;
+        setDragging(false);
+        vel = clamp(drag.v, -2.5, 2.5);
+        idle = 0;
+      }
+      ["pointerup", "pointercancel", "pointerleave"].forEach(function (ev) { stage.addEventListener(ev, endDrag); });
+
+      /* ---------- pre-order: fly a thumbnail into the bag ---------- */
+      var count = 0;
+      $("preorder").addEventListener("click", function () {
+        if (state.added) return;
+        state.added = true; syncFront();
+        $("po-a").style.transform = "translateY(-100%)";
+        $("po-b").style.transform = "translateY(0)";
+        setTimeout(function () {
+          state.added = false; syncFront();
+          $("po-a").style.transform = "translateY(0)";
+          $("po-b").style.transform = "translateY(100%)";
+        }, 1800);
+
+        var a = art.getBoundingClientRect(), b = this.getBoundingClientRect(), g = $("bag").getBoundingClientRect();
+        var sx = (b.left - a.left) / K + b.width / K / 2, sy = (b.top - a.top) / K + b.height / K / 2;
+        var ex = (g.left - a.left) / K + g.width / K / 2, ey = (g.top - a.top) / K + g.height / K / 2;
+        var el = document.createElement("div");
+        el.style.cssText = "position:absolute;left:0;top:0;width:60px;height:80px;background:#fff;background-size:cover;background-position:center;box-shadow:0 10px 30px rgba(0,0,0,.18);z-index:80;pointer-events:none;transform-origin:50% 50%";
+        if (frontThumb) el.style.backgroundImage = "url(" + frontThumb + ")";
+        art.appendChild(el);
+        var mx = sx + (ex - sx) * 0.5, my = sy + (ey - sy) * 0.5 - 140;
+        el.animate([
+          { transform: "translate(" + (sx - 30) + "px, " + (sy - 40) + "px) scale(1) rotate(0deg)" },
+          { transform: "translate(" + (mx - 30) + "px, " + (my - 40) + "px) scale(.8) rotate(-8deg)", offset: 0.5 },
+          { transform: "translate(" + (ex - 30) + "px, " + (ey - 40) + "px) scale(.18) rotate(-14deg)" }
+        ], { duration: 900, easing: "cubic-bezier(.5,0,.3,1)", fill: "forwards" });
+        setTimeout(function () { el.remove(); }, 900);
+        setTimeout(function () {
+          count += 1;
+          var c = $("count");
+          c.textContent = count;
+          c.animate([{ transform: "translateY(-6px) scale(1.4)" }, { transform: "translateY(0) scale(1)" }], { duration: 500, easing: "cubic-bezier(.3,1.8,.5,1)" });
+        }, 900);
+      });
+    })();
+  </script>
+  <script src="site-kit.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

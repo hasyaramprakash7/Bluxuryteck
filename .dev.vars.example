@@ -1,0 +1,8 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+# In production set these with:  npx wrangler secret put ADMIN_PASSWORD
+ADMIN_PASSWORD=change-me
+SESSION_SECRET=replace-with-a-long-random-string
+
+# Local testing shares one IP (127.0.0.1), so allow more submissions than production.
+LEAD_LIMIT_PER_HOUR=500
+LOGIN_LIMIT_PER_15MIN=100

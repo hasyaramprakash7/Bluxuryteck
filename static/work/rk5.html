@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>APOGEE — BLuxury Tech Portfolio</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="tw.css" />
+  <link rel="stylesheet" href="site-kit.css" />
+  <style>
+    @import url('https://db.onlinewebfonts.com/c/13ab13418f633c1b0516fed6e30bedbc?family=Suisse+Int%27l');
+
+    @keyframes fade-up   { from{opacity:0; transform:translateY(24px);}  to{opacity:1; transform:translateY(0);} }
+    @keyframes fade-down { from{opacity:0; transform:translateY(-16px);} to{opacity:1; transform:translateY(0);} }
+    @keyframes fade-scale{ from{opacity:0; transform:scale(0.92);}      to{opacity:1; transform:scale(1);} }
+    @keyframes bar-grow  { from{transform:scaleY(0); opacity:0;}        to{transform:scaleY(1); opacity:1;} }
+
+    .animate-fade-up    { animation: fade-up    0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fade-down  { animation: fade-down  0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-fade-scale { animation: fade-scale 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .animate-bar-grow   { animation: bar-grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; opacity: 0; }
+
+    .apogee-body{
+      font-family:'Suisse Intl', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  </style>
+</head>
+<body data-num="07" data-title="APOGEE" data-accent="#16A35A">
+  <div class="apogee-body">
+    <section class="relative w-full h-screen overflow-hidden bg-[#080A19]">
+      <video class="absolute inset-0 w-full h-full object-cover"
+        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260813_092641_de52eb87-daf2-41db-92cb-7a56eae012a5.mp4"
+        autoplay loop muted playsinline></video>
+
+      <div class="relative z-10 h-full flex flex-col">
+        <!-- NAV -->
+        <nav class="w-full max-w-[1800px] mx-auto px-5 sm:px-8 md:px-[82px] pt-[20px] sm:pt-[30px] flex items-center justify-between relative z-50">
+          <div class="opacity-0 animate-fade-down" style="animation-delay:0ms">
+            <div class="flex items-center gap-2.5">
+              <svg width="28" height="28" viewBox="0 0 256 256" fill="none" class="sm:w-[32px] sm:h-[32px]">
+                <path d="M 256 256 L 178 256 C 150.386 256 128 233.614 128 206 L 128 256 L 0 256 L 0 192 C 0 156.654 28.654 128 64 128 C 99.346 128 128 156.654 128 192 L 128 128 L 256 128 Z M 78 0 C 105.614 0 128 22.386 128 50 L 128 0 L 256 0 L 256 64 C 256 99.346 227.346 128 192 128 C 156.654 128 128 99.346 128 64 L 128 128 L 0 128 L 0 0 Z" fill="white"/>
+              </svg>
+              <span class="text-white text-[22px] sm:text-[26px] font-[450] leading-none tracking-[-0.02em]">Apogee</span>
+            </div>
+          </div>
+
+          <div class="opacity-0 animate-fade-down hidden lg:block" style="animation-delay:100ms">
+            <div class="h-[52px] px-6 flex items-center gap-[30px] bg-[rgba(10,7,7,0.35)] rounded-[11px] backdrop-blur-[17px]">
+              <a href="#platform" class="flex items-center gap-[5px] text-white/80 text-[14px] font-[450] leading-[14px] hover:text-white transition-colors">
+                Platform
+                <svg class="ic w-[10px] h-[10px] opacity-80" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+              </a>
+              <a href="#pricing" class="text-white/80 text-[14px] font-[450] leading-[14px] hover:text-white transition-colors">Pricing</a>
+              <a href="#resources" class="text-white/80 text-[14px] font-[450] leading-[14px] hover:text-white transition-colors">Resources</a>
+              <a href="#blog" class="text-white/80 text-[14px] font-[450] leading-[14px] hover:text-white transition-colors">Blog</a>
+            </div>
+          </div>
+
+          <div class="opacity-0 animate-fade-down hidden lg:block" style="animation-delay:200ms">
+            <div class="h-[52px] p-[3px] bg-[rgba(0,0,0,0.35)] rounded-[13px] backdrop-blur-[17px] flex items-center gap-[5px]">
+              <a href="#demo" class="h-[46px] px-6 rounded-[11px] text-white text-[14px] font-[450] leading-[14px] hover:bg-white/5 transition-colors inline-flex items-center">Login</a>
+              <a href="#demo" class="h-[46px] px-6 bg-[#E9E9E9] rounded-[11px] text-[#0A0707] text-[14px] font-[450] leading-[14px] hover:bg-white transition-colors inline-flex items-center justify-center">Book a demo</a>
+            </div>
+          </div>
+
+          <div class="opacity-0 animate-fade-down lg:hidden" style="animation-delay:100ms">
+            <button id="menu-btn" class="w-[44px] h-[44px] flex items-center justify-center rounded-[11px] bg-[rgba(10,7,7,0.35)] backdrop-blur-[17px] transition-colors hover:bg-white/10" aria-label="Toggle menu" aria-expanded="false">
+              <div class="relative w-5 h-5">
+                <svg id="icon-menu" class="ic w-5 h-5 text-white absolute inset-0 transition-all duration-300 ease-out opacity-100 rotate-0 scale-100" viewBox="0 0 24 24"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                <svg id="icon-x" class="ic w-5 h-5 text-white absolute inset-0 transition-all duration-300 ease-out opacity-0 -rotate-90 scale-75" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+              </div>
+            </button>
+          </div>
+        </nav>
+
+        <!-- HERO -->
+        <div class="flex-1 flex items-center py-8">
+          <div class="w-full max-w-[1800px] mx-auto px-5 sm:px-8 md:px-[82px] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-10 lg:gap-12">
+            <div class="max-w-[593px]">
+              <div class="opacity-0 animate-fade-up" style="animation-delay:300ms">
+                <h1 class="text-white text-[36px] sm:text-[52px] md:text-[64px] lg:text-[72px] font-normal leading-[0.95] mb-5 sm:mb-8">Elevate your essential data to new heights</h1>
+              </div>
+              <div class="opacity-0 animate-fade-up" style="animation-delay:500ms">
+                <p class="text-white/80 text-[16px] sm:text-[18px] md:text-[20px] font-[450] leading-[1.3] max-w-[370px] mb-7 sm:mb-10">Advanced reasoning systems and predictive models built for the unknown</p>
+              </div>
+              <div class="opacity-0 animate-fade-up" style="animation-delay:700ms">
+                <div class="flex flex-wrap gap-3 sm:gap-4">
+                  <a href="#demo" class="h-[46px] sm:h-[51px] px-5 sm:px-[27px] bg-[#E9E9E9] rounded-[12px] text-[#0A0707] text-[14px] sm:text-[15.5px] font-[450] leading-[15.5px] transition-opacity hover:opacity-90 inline-flex items-center justify-center">Book a demo</a>
+                  <a href="#demo" class="h-[46px] sm:h-[51px] px-5 sm:px-[27px] rounded-[12px] border border-white text-white text-[14px] sm:text-[15.5px] font-[450] leading-[15.5px] transition-opacity hover:opacity-80 inline-flex items-center justify-center">Talk with the team</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- Revenue card -->
+            <div class="opacity-0 animate-fade-scale w-full max-w-[405px] mx-auto lg:mx-0" style="animation-delay:900ms">
+              <div class="w-full rounded-[24px] sm:rounded-[33px] bg-[rgba(17,16,15,0.35)] backdrop-blur-[20px] p-5 sm:p-8 pb-5 sm:pb-6">
+                <p class="text-white text-[16px] sm:text-[20px] font-[450] leading-[20px] mb-3 sm:mb-4">Revenue Growth</p>
+                <p class="mb-2 sm:mb-3">
+                  <span class="text-white text-[28px] sm:text-[46px] font-[450] leading-[1]">$14,205,890</span><span class="text-white/20 text-[28px] sm:text-[46px] font-[450] leading-[1]">.00</span>
+                </p>
+                <div class="flex items-center gap-[10px] mb-6 sm:mb-8">
+                  <span class="px-[6px] py-[7px] bg-white/20 rounded-[6px] text-white text-[12px] sm:text-[14px] font-[450] leading-[14px]">+32.4%</span>
+                  <span class="text-white/80 text-[12px] sm:text-[14px] font-[450] leading-[14px] opacity-70">vs. previous period ($10.7M)</span>
+                </div>
+                <div class="relative">
+                  <div id="bars" class="flex items-end gap-[1.5px] h-[80px] sm:h-[100px]"></div>
+                  <div id="grid-lines" class="absolute inset-0 pointer-events-none"></div>
+                  <div id="times" class="flex justify-between mt-3"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FULL SITE ================= -->
+    <div class="sk" id="site">
+      <style>
+        .sk{--sk-bg:#080A19;--sk-bg-2:#0d1024;--sk-fg:#f2f3f8;--sk-mut:rgba(226,230,245,.62);--sk-line:rgba(255,255,255,.09);
+            --sk-card:rgba(255,255,255,.035);--sk-accent:#a9bcff;--sk-accent-ink:#080A19;--sk-radius:20px;--sk-head-weight:450;
+            --sk-font:'Suisse Intl',-apple-system,BlinkMacSystemFont,sans-serif}
+        .ap-dash{border:1px solid var(--sk-line);border-radius:24px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));padding:22px;box-shadow:0 40px 120px -60px rgba(169,188,255,.45)}
+        .ap-dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;font-size:.85rem;color:var(--sk-mut)}
+        .ap-dash-top b{color:var(--sk-fg);font-weight:500}
+        .ap-chips{display:flex;gap:6px}.ap-chips span{padding:4px 10px;border-radius:8px;border:1px solid var(--sk-line);font-size:.75rem}
+        .ap-chips span.on{background:var(--sk-fg);color:#080A19;border-color:transparent}
+        .ap-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px}
+        .ap-kpi{border:1px solid var(--sk-line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
+        .ap-kpi small{display:block;color:var(--sk-mut);font-size:.72rem}
+        .ap-kpi strong{display:block;font-size:1.45rem;font-weight:500;letter-spacing:-.02em;margin-top:6px}
+        .ap-kpi em{font-style:normal;font-size:.72rem;color:#7ee0a8}.ap-kpi em.dn{color:#ff9a8b}
+        .ap-dash-main{display:grid;grid-template-columns:1.7fr 1fr;gap:12px}
+        .ap-panel{border:1px solid var(--sk-line);border-radius:14px;padding:16px;background:rgba(255,255,255,.02)}
+        .ap-panel h4{font-size:.85rem;font-weight:500;margin-bottom:12px;letter-spacing:0}
+        .ap-panel svg{width:100%;height:170px;display:block}
+        .ap-anoms{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:.8rem}
+        .ap-anoms li{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.03)}
+        .ap-anoms li span{color:var(--sk-mut)}.ap-anoms li b{font-weight:500}
+        .ap-dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:#ff9a8b}.ap-dot.ok{background:#7ee0a8}.ap-dot.warn{background:#ffd27a}
+        .ap-int{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+        .ap-int div{border:1px solid var(--sk-line);border-radius:14px;padding:18px;display:flex;align-items:center;gap:12px;font-weight:500;background:var(--sk-card)}
+        .ap-int i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:700;color:#080A19}
+        .ap-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+        .ap-badges span{border:1px solid var(--sk-line);border-radius:99px;padding:8px 14px;font-size:.85rem}
+        @media (max-width:960px){.ap-kpis{grid-template-columns:repeat(2,1fr)}.ap-dash-main{grid-template-columns:1fr}.ap-int{grid-template-columns:repeat(2,1fr)}}
+      </style>
+
+      <!-- Logos -->
+      <section class="sk-section tight">
+        <div class="sk-wrap sk-reveal">
+          <p class="sk-logos-label">Data teams that run on Apogee</p>
+          <div class="sk-logos"><span>Northwind</span><span>Lumen Labs</span><span>Vertex Freight</span><span>Halcyon Health</span><span>Arcwell</span><span>Quanta Retail</span></div>
+        </div>
+      </section>
+
+      <!-- Platform pillars -->
+      <section class="sk-section" id="platform">
+        <div class="sk-wrap">
+          <div class="sk-head sk-reveal">
+            <span class="sk-eyebrow">The platform</span>
+            <h2 class="sk-h2">From scattered tables to decisions you can defend.</h2>
+            <p class="sk-lead">Apogee connects every source, models what happens next and tells your team exactly where to act — without a data engineering backlog.</p>
+          </div>
+          <div class="sk-grid c3">
+            <div class="sk-card sk-reveal"><div class="sk-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg></div>
+              <h3>Unify</h3><p>Sync warehouses, SaaS tools and spreadsheets into one governed semantic layer. Every metric is defined once and means the same thing everywhere.</p></div>
+            <div class="sk-card sk-reveal"><div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+              <h3>Predict</h3><p>Forecast revenue, demand and churn with models that retrain nightly and explain their drivers in plain language — no notebooks required.</p></div>
+            <div class="sk-card sk-reveal"><div class="sk-icon"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg></div>
+              <h3>Act</h3><p>Anomaly alerts land in Slack or email with the likely cause attached, so the right owner can fix a problem before it reaches the P&amp;L.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Product view -->
+      <section class="sk-section alt" id="product">
+        <div class="sk-wrap">
+          <div class="sk-head center sk-reveal">
+            <span class="sk-eyebrow">Product tour</span>
+            <h2 class="sk-h2">One live view of the whole business.</h2>
+            <p class="sk-lead">Revenue, margin, demand and risk on a single canvas that updates every five minutes.</p>
+          </div>
+          <div class="ap-dash sk-reveal" aria-label="Example Apogee dashboard">
+            <div class="ap-dash-top"><b>Executive overview</b><div class="ap-chips"><span>7d</span><span class="on">30d</span><span>QTD</span><span>YTD</span></div></div>
+            <div class="ap-kpis">
+              <div class="ap-kpi"><small>Net revenue</small><strong>$14.2M</strong><em>▲ 32.4%</em></div>
+              <div class="ap-kpi"><small>Gross margin</small><strong>61.8%</strong><em>▲ 2.1 pts</em></div>
+              <div class="ap-kpi"><small>Forecast accuracy</small><strong>96.3%</strong><em>▲ 4.0 pts</em></div>
+              <div class="ap-kpi"><small>Churn risk</small><strong>3.1%</strong><em class="dn">▲ 0.4 pts</em></div>
+            </div>
+            <div class="ap-dash-main">
+              <div class="ap-panel"><h4>Revenue vs. forecast</h4>
+                <svg viewBox="0 0 600 170" preserveAspectRatio="none" aria-hidden="true">
+                  <defs><linearGradient id="apg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bcff" stop-opacity=".35"/><stop offset="1" stop-color="#a9bcff" stop-opacity="0"/></linearGradient></defs>
+                  <g stroke="rgba(255,255,255,.07)"><line x1="0" y1="42" x2="600" y2="42"/><line x1="0" y1="85" x2="600" y2="85"/><line x1="0" y1="128" x2="600" y2="128"/></g>
+                  <path d="M0 140 L50 128 L100 132 L150 112 L200 116 L250 96 L300 100 L350 80 L400 72 L450 76 L500 52 L550 44 L600 30 L600 170 L0 170Z" fill="url(#apg)"/>
+                  <path d="M0 140 L50 128 L100 132 L150 112 L200 116 L250 96 L300 100 L350 80 L400 72 L450 76 L500 52 L550 44 L600 30" fill="none" stroke="#a9bcff" stroke-width="2.5"/>
+                  <path d="M400 72 L450 64 L500 56 L550 46 L600 36" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 6" opacity=".55"/>
+                </svg>
+              </div>
+              <div class="ap-panel"><h4>Live anomalies</h4>
+                <ul class="ap-anoms">
+                  <li><span><i class="ap-dot"></i>Refunds · EU web</span><b>+212%</b></li>
+                  <li><span><i class="ap-dot warn"></i>Stock cover · SKU 4471</span><b>3 days</b></li>
+                  <li><span><i class="ap-dot ok"></i>Ad spend · Search</span><b>on plan</b></li>
+                  <li><span><i class="ap-dot warn"></i>Trial → paid · APAC</span><b>−6.1%</b></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How it works -->
+      <section class="sk-section">
+        <div class="sk-wrap">
+          <div class="sk-head sk-reveal"><span class="sk-eyebrow">How it works</span><h2 class="sk-h2">Live in days, not quarters.</h2></div>
+          <div class="sk-steps">
+            <div class="sk-step sk-reveal"><h3>Connect</h3><p>Point Apogee at your warehouse and tools with read-only credentials. Most teams connect their first ten sources in an afternoon.</p></div>
+            <div class="sk-step sk-reveal"><h3>Model</h3><p>Apogee suggests metric definitions and forecasting models from your history; your analysts review and approve them in one place.</p></div>
+            <div class="sk-step sk-reveal"><h3>Decide</h3><p>Leaders get a live overview, owners get alerts with root causes, and everyone works from the same numbers.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Integrations -->
+      <section class="sk-section alt" id="integrations">
+        <div class="sk-wrap">
+          <div class="sk-split">
+            <div class="sk-reveal">
+              <span class="sk-eyebrow">Integrations</span>
+              <h2 class="sk-h2">Works with the stack you already have.</h2>
+              <p class="sk-lead">Over 140 native connectors, plus a REST API and webhooks for anything custom. No data leaves your warehouse unless you allow it.</p>
+            </div>
+            <div class="ap-int sk-reveal">
+              <div><i style="background:#8fd3ff">SF</i>Snowflake</div><div><i style="background:#9db7ff">BQ</i>BigQuery</div>
+              <div><i style="background:#b5c7ff">PG</i>Postgres</div><div><i style="background:#8fe3c8">S3</i>Amazon S3</div>
+              <div><i style="background:#9fd6ff">SF</i>Salesforce</div><div><i style="background:#c7b6ff">ST</i>Stripe</div>
+              <div><i style="background:#ffc59c">HS</i>HubSpot</div><div><i style="background:#ffe08f">SH</i>Shopify</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Security -->
+      <section class="sk-section">
+        <div class="sk-wrap">
+          <div class="sk-split rev">
+            <div class="sk-reveal">
+              <span class="sk-eyebrow">Security</span>
+              <h2 class="sk-h2">Enterprise-grade from the first query.</h2>
+              <ul class="sk-list">
+                <li>Encryption in transit and at rest, with customer-managed keys on Enterprise</li>
+                <li>SSO with SAML, SCIM provisioning and role-based access down to the column</li>
+                <li>Regional data residency in the EU, US and India</li>
+                <li>Full audit log of every query, export and permission change</li>
+              </ul>
+              <div class="ap-badges"><span>SOC 2 Type II</span><span>ISO 27001</span><span>GDPR</span><span>HIPAA-ready</span></div>
+            </div>
+            <div class="sk-card sk-reveal">
+              <h3>“We replaced four BI tools and a weekly spreadsheet ritual. Forecasts that used to take my team three days now refresh before breakfast.”</h3>
+              <p style="margin-top:20px">— Head of Finance, Vertex Freight</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results -->
+      <section class="sk-section alt">
+        <div class="sk-wrap">
+          <div class="sk-head center sk-reveal"><span class="sk-eyebrow">Customer results</span><h2 class="sk-h2">Measured after twelve months on Apogee.</h2></div>
+          <div class="sk-stats sk-reveal">
+            <div class="sk-stat"><b data-count="38" data-suffix="%">0</b><span>fewer stock-outs at Quanta Retail</span></div>
+            <div class="sk-stat"><b data-count="96.3" data-suffix="%">0</b><span>average forecast accuracy</span></div>
+            <div class="sk-stat"><b data-count="11" data-suffix=" hrs">0</b><span>saved per analyst, every week</span></div>
+            <div class="sk-stat"><b data-count="4.2" data-suffix="×">0</b><span>median first-year ROI</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing -->
+      <section class="sk-section" id="pricing">
+        <div class="sk-wrap">
+          <div class="sk-head center sk-reveal"><span class="sk-eyebrow">Pricing</span><h2 class="sk-h2">Start small. Scale when the numbers prove it.</h2></div>
+          <div class="sk-grid c3">
+            <div class="sk-card sk-price sk-reveal"><h3>Starter</h3><p>For teams getting their first single source of truth.</p>
+              <div class="amt">$490<small> / month</small></div>
+              <ul class="sk-list"><li>Up to 10 data sources</li><li>Dashboards &amp; scheduled reports</li><li>5 editor seats, unlimited viewers</li></ul>
+              <a class="sk-btn ghost" href="#demo">Start free trial</a></div>
+            <div class="sk-card sk-price featured sk-reveal"><span class="tag">Most popular</span><h3>Growth</h3><p>Forecasting and alerts for scaling companies.</p>
+              <div class="amt">$1,450<small> / month</small></div>
+              <ul class="sk-list"><li>Unlimited sources</li><li>Forecasts &amp; anomaly alerts</li><li>Slack, email &amp; API actions</li><li>SSO and audit log</li></ul>
+              <a class="sk-btn primary" href="#demo">Book a demo</a></div>
+            <div class="sk-card sk-price sk-reveal"><h3>Enterprise</h3><p>Governance, residency and dedicated support.</p>
+              <div class="amt">Custom</div>
+              <ul class="sk-list"><li>Customer-managed keys</li><li>Regional data residency</li><li>99.95% uptime SLA</li><li>Named solutions engineer</li></ul>
+              <a class="sk-btn ghost" href="#demo">Talk to sales</a></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ -->
+      <section class="sk-section alt" id="resources">
+        <div class="sk-wrap">
+          <div class="sk-head center sk-reveal"><span class="sk-eyebrow">FAQ</span><h2 class="sk-h2">Questions data leaders ask us.</h2></div>
+          <div class="sk-faq sk-reveal">
+            <details open><summary>Do we need a data warehouse first?</summary><p>No. Apogee can host a managed warehouse for you, or connect to Snowflake, BigQuery, Redshift or Postgres if you already have one.</p></details>
+            <details><summary>How accurate are the forecasts?</summary><p>Across customers, twelve-week forecasts average 96% accuracy. Every forecast shows its confidence band and the drivers behind it, so you know how far to trust it.</p></details>
+            <details><summary>Who owns our data and models?</summary><p>You do. Data stays in your region, and you can export metric definitions and model outputs at any time.</p></details>
+            <details><summary>How long does onboarding take?</summary><p>Most teams see their first live dashboard within a week. Growth and Enterprise plans include a guided onboarding with a solutions engineer.</p></details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="sk-section" id="demo">
+        <div class="sk-wrap">
+          <div class="sk-cta sk-reveal">
+            <span class="sk-eyebrow">Book a demo</span>
+            <h2 class="sk-h2">See your own numbers in Apogee.</h2>
+            <p class="sk-lead">A 30-minute walkthrough on a sample of your data. No commitment.</p>
+            <div class="sk-row" style="justify-content:center">
+              <form class="sk-news" data-demo-form="Thanks! On a real site our team would reply within one business day.">
+                <input type="email" required placeholder="Work email" aria-label="Work email" /><button class="sk-btn primary" type="submit">Book a demo</button>
+              </form>
+            </div>
+            <p class="sk-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer class="sk-footer" id="blog">
+        <div class="sk-wrap">
+          <div class="sk-footer-grid">
+            <div><h4>Apogee</h4><p style="color:var(--sk-mut);max-width:300px">Decision intelligence for teams that would rather act than wait for a report.</p></div>
+            <div><h4>Product</h4><ul><li><a href="#platform">Platform</a></li><li><a href="#product">Product tour</a></li><li><a href="#integrations">Integrations</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+            <div><h4>Resources</h4><ul><li>Docs</li><li>Blog</li><li>Security</li><li>Status</li></ul></div>
+            <div><h4>Company</h4><ul><li>About</li><li>Careers</li><li>Customers</li><li>Contact</li></ul></div>
+          </div>
+          <div class="sk-footer-bottom"><span>© <span data-year></span> Apogee Analytics</span><span class="sk-concept">Concept website designed &amp; built by BLuxury Tech</span></div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Mobile overlay menu -->
+    <div id="overlay" class="lg:hidden fixed inset-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] invisible">
+      <div id="overlay-bg" class="absolute inset-0 bg-[#080A19]/90 backdrop-blur-[24px] transition-opacity duration-500 opacity-0"></div>
+      <div id="overlay-panel" class="absolute top-[76px] sm:top-[86px] left-4 right-4 sm:left-6 sm:right-6 bg-[rgba(17,16,15,0.6)] backdrop-blur-[30px] rounded-[20px] border border-white/[0.06] p-6 sm:p-8 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] origin-top opacity-0 -translate-y-4 scale-[0.97]">
+        <div id="overlay-links" class="flex flex-col gap-1"></div>
+        <div class="h-px bg-white/10 my-5"></div>
+        <div id="overlay-btns" class="flex flex-col gap-3 transition-all duration-300 opacity-0 translate-y-2">
+          <a href="#demo" class="w-full h-[50px] bg-[#E9E9E9] rounded-[12px] text-[#0A0707] text-[15px] font-[450] transition-colors hover:bg-white inline-flex items-center justify-center">Book a demo</a>
+          <button class="w-full h-[50px] rounded-[12px] border border-white/30 text-white text-[15px] font-[450] transition-colors hover:bg-white/5">Login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      // Revenue bar chart
+      var BAR_HEIGHTS = [23,40,53,40,33,14,7,17,75,65,88,75,65,47,33,88,4,7,9,14,95,65,79,37,7,40,17,20,62,47,92,72];
+      var max = Math.max.apply(null, BAR_HEIGHTS);
+      var bars = document.getElementById("bars");
+      BAR_HEIGHTS.forEach(function (h, i) {
+        var d = document.createElement("div");
+        d.className = "flex-1 rounded-[0.5px] animate-bar-grow origin-bottom";
+        d.style.height = (h / max) * 100 + "%";
+        d.style.backgroundColor = i >= 28 ? "rgba(255,255,255,0.1)" : "white";
+        d.style.animationDelay = 1100 + i * 30 + "ms";
+        bars.appendChild(d);
+      });
+      var grid = document.getElementById("grid-lines");
+      for (var i = 0; i < 5; i++) {
+        var g = document.createElement("div");
+        g.className = "absolute top-0 bottom-0 w-px bg-white/10";
+        g.style.left = ((i + 1) / 5) * 100 + "%";
+        grid.appendChild(g);
+      }
+      var times = document.getElementById("times");
+      ["10:00", "12:00", "14:00", "16:00", "16:00"].forEach(function (t, i) {
+        var s = document.createElement("span");
+        s.className = "text-[9px] sm:text-[10px] font-[450] leading-[10px] text-white/80";
+        s.style.opacity = i >= 3 ? 0.4 : 1;
+        s.textContent = t;
+        times.appendChild(s);
+      });
+
+      // Mobile menu
+      var links = document.getElementById("overlay-links");
+      var LINK_BASE = "flex items-center justify-between px-4 py-4 rounded-[12px] text-white/90 text-[18px] font-[450] hover:bg-white/[0.06] transition-all duration-300 ";
+      ["Platform", "Pricing", "Resources", "Blog"].forEach(function (item, i) {
+        var a = document.createElement("a");
+        a.href = "#" + item.toLowerCase();
+        a.className = LINK_BASE + "opacity-0 -translate-x-3";
+        a.setAttribute("data-i", i);
+        a.textContent = item;
+        if (item === "Platform") a.insertAdjacentHTML("beforeend", '<svg class="ic w-4 h-4 opacity-50" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>');
+        links.appendChild(a);
+      });
+
+      var open = false;
+      var $ = function (id) { return document.getElementById(id); };
+      function swap(el, on, onCls, offCls) {
+        onCls.split(" ").forEach(function (c) { el.classList.toggle(c, on); });
+        offCls.split(" ").forEach(function (c) { el.classList.toggle(c, !on); });
+      }
+      function setOpen(v) {
+        open = v;
+        document.body.style.overflow = v ? "hidden" : "";
+        $("menu-btn").setAttribute("aria-expanded", String(v));
+        swap($("overlay"), v, "visible", "invisible");
+        swap($("overlay-bg"), v, "opacity-100", "opacity-0");
+        swap($("overlay-panel"), v, "opacity-100 translate-y-0 scale-100", "opacity-0 -translate-y-4 scale-[0.97]");
+        swap($("overlay-btns"), v, "opacity-100 translate-y-0", "opacity-0 translate-y-2");
+        $("overlay-btns").style.transitionDelay = v ? "350ms" : "0ms";
+        swap($("icon-menu"), v, "opacity-0 rotate-90 scale-75", "opacity-100 rotate-0 scale-100");
+        swap($("icon-x"), v, "opacity-100 rotate-0 scale-100", "opacity-0 -rotate-90 scale-75");
+        Array.prototype.forEach.call(links.children, function (a) {
+          swap(a, v, "opacity-100 translate-x-0", "opacity-0 -translate-x-3");
+          a.style.transitionDelay = v ? 100 + a.getAttribute("data-i") * 50 + "ms" : "0ms";
+        });
+      }
+      $("menu-btn").addEventListener("click", function () { setOpen(!open); });
+      $("overlay-bg").addEventListener("click", function () { setOpen(false); });
+      document.addEventListener("sk:navigate", function () { if (open) setOpen(false); });
+    })();
+  </script>
+  <script src="site-kit.js"></script>
+  <script src="viewer.js"></script>
+</body>
+</html>

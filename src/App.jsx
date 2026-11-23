@@ -1,7 +1,7 @@
 // Combined: BLuxuryTech landing page + Portfolio gallery
 // Static images imported at top, click to open the real component full-screen.
 import { useCallback, useEffect, useRef, useState, Suspense, lazy } from "react";
-import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldCheck, Terminal, Cpu, Globe, Server, MessageSquare, Sparkles } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CheckCircle2, ShieldCheck, Terminal, Cpu, Globe, Server, MessageSquare, Sparkles, Mail } from "lucide-react";
 
 /* ------------------------------------------------------------------ */
 /*  Static image imports (bundled by Vite / Webpack)                  */
@@ -43,7 +43,7 @@ const PROJECTS = [
   //   Component: Main,
   // },
   {
-    id: "ecomers", num: "02",
+    id: "ecomers", num: "01",
     title: "RUNWAY", subtitle: "Try the Look",
     category: "E-commerce · Fashion",
     description: "Editorial fashion runway with 3D carousel, hot-spot pins, size picker and a complete-the-look bundle checkout.",
@@ -53,7 +53,7 @@ const PROJECTS = [
     Component: Ecomers,
   },
   {
-    id: "ecomwomen", num: "03",
+    id: "ecomwomen", num: "02",
     title: "MAISON VELL", subtitle: "Spring Summer 2027",
     category: "Luxury · Fashion",
     description: "Sprite-sheet driven luxury runway with depth-based model transitions and a rolling \"Look\" counter.",
@@ -63,7 +63,7 @@ const PROJECTS = [
     Component: EcomWomen,
   },
   {
-    id: "rk1", num: "04",
+    id: "rk1", num: "03",
     title: "ATELIER", subtitle: "Design · Build · Handover",
     category: "Architecture · Construction",
     description: "Three-stage hero with crossfade backdrops and a drag-to-reveal before/after slider showing bare land turning into a finished home.",
@@ -73,17 +73,17 @@ const PROJECTS = [
     Component: RK1,
   },
   {
-    id: "rk2", num: "05",
-    title: "ASCENTA", subtitle: "Cyberspace — reality",
-    category: "Cyberspace — reality",
-    description: "Scroll-driven react-three-fiber Cyberspace — reality stage by stage, with night toggle, blueprint wireframe and auto-tour.",
+    id: "rk2", num: "04",
+    title: "ASCENTA", subtitle: "3D building walkthrough",
+    category: "Real Estate · 3D",
+    description: "Scroll-driven 3D walkthrough that builds a property stage by stage, with a day/night toggle, blueprint wireframe view and guided auto-tour.",
     tags: ["R3F", "Three.js"],
     accent: "#16A35A",
     image: imgEcomWomen,
     Component: RK2,
   },
   {
-    id: "rk3", num: "06",
+    id: "rk3", num: "05",
     title: "Elevate", subtitle: "Elevate your essential data to new heights",
     category: "Data · Enterprise Analytics",
     description: "Photo-depth carousel and interactive analytics rail built to organize and visualize critical business data in real time.",
@@ -93,9 +93,9 @@ const PROJECTS = [
     Component: RK3,
   },
   {
-    id: "rk4", num: "07",
+    id: "rk4", num: "06",
     title: "MELLI MOTION", subtitle: "3D Animation",
-    category: "Education · 3D",
+    category: "Brand Experience · 3D",
     description: "Three.js mech character with parallax petals and scroll-triggered reveals across five themed sections.",
     tags: ["Three.js", "React"],
     accent: "#5b3bd1",
@@ -103,7 +103,7 @@ const PROJECTS = [
     Component: RK4,
   },
   {
-    id: "rk5", num: "08",
+    id: "rk5", num: "07",
     title: "HIGO", subtitle: "Eau de Parfum 2026",
     category: "Beauty · E-commerce",
     description: "Parallax fig-fruit hero, sensory note selector, size picker and add-to-bag flow for a small-batch fragrance.",
@@ -125,6 +125,12 @@ const PROJECTS = [
 ];
 
 const WHATSAPP_NUMBER = "917893828468";
+const CONTACT_EMAIL = "info@bluxurytech.com";
+// Email links open a Gmail compose window (new tab) addressed to the company inbox.
+const gmailUrl = (subject = "") =>
+  `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONTACT_EMAIL)}` +
+  (subject ? `&su=${encodeURIComponent(subject)}` : "");
+const GMAIL_LINK = { target: "_blank", rel: "noopener noreferrer" };
 const PORTFOLIO_URL = "https://bluxury.pages.dev/";
 const INSTAGRAM_URL = "https://www.instagram.com/bluxurytech";
 
@@ -296,7 +302,7 @@ function ProjectViewer({ project, onClose }) {
     const onKey = (e) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     return () => {
-      document.title = "BLuxury Tech — Autonomous AI Agents, Mobile Apps & Web Portals";
+      document.title = "BLuxury Tech — Custom Software, Mobile Apps & AI Automation";
       if (root) root.classList.remove("viewing-project");
       document.removeEventListener("keydown", onKey);
     };
@@ -547,6 +553,22 @@ section{padding:108px 0}
 .msg{font-size:.88rem;min-height:1.3em;color:var(--green);font-weight:600;line-height:1.5}
 .msg.err{color:#d93a3a}
 .msg a{text-decoration:underline;color:var(--green);margin-left:6px}
+.f .fld-err{display:block;margin-top:6px;font-size:.78rem;font-weight:600;color:#d93a3a}
+.f input[aria-invalid="true"]{border-color:#d93a3a}
+.f .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.f .file-drop{position:relative;display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:13px;border:1px dashed var(--line);background:var(--bg);color:var(--mut);font:500 .9rem Manrope,sans-serif;cursor:pointer;transition:border-color .2s;text-transform:none;letter-spacing:0;margin:0}
+.f .file-drop:hover,.f .file-drop:focus-within{border-color:var(--green)}
+.f .file-drop input{position:absolute;opacity:0;width:1px;height:1px}
+.f .file-list{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.82rem;color:var(--fg)}
+.f .file-list li{display:flex;justify-content:space-between;gap:10px}
+.f .file-list button{background:none;border:0;color:var(--mut);cursor:pointer;font:inherit;text-decoration:underline}
+.btn[disabled]{opacity:.65;cursor:progress}
+.lead-ok{display:grid;gap:16px;justify-items:start;padding:28px;border-radius:20px;border:1px solid var(--line);background:var(--bg)}
+.lead-ok h3{margin:0;font-size:1.35rem;color:var(--fg)}
+.lead-ok p{margin:0;color:var(--mut);line-height:1.6}
+.lead-ok p a{color:var(--green);font-weight:700}
+.lead-ok .ref{display:inline-block;font:700 1.15rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;color:var(--green);padding:8px 14px;border-radius:10px;border:1px solid var(--line)}
+.lead-ok .row{display:flex;flex-wrap:wrap;gap:10px}
 
 /* Enterprise Footer */
 footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);font-size:.86rem;background:var(--hbg);backdrop-filter:blur(16px)}
@@ -557,6 +579,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 .footer-col a{transition:color .2s}
 .footer-col a:hover{color:var(--green)}
 .footer-bottom{max-width:1220px;margin:22px auto 0;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:.8rem}
+.footer-bottom a{color:inherit;text-decoration:underline;text-underline-offset:2px}
 
 @keyframes pf-fade{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
 
@@ -598,7 +621,7 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
     position:absolute;
     top:100%;left:0;right:0;
     display:flex;flex-direction:column;gap:0;
-    background:var(--hbg);
+    background:var(--bg);
     backdrop-filter:blur(16px);
     border-bottom:1px solid var(--line);
     box-shadow:0 20px 40px -20px rgba(0,0,0,.35);
@@ -620,10 +643,42 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
   .hero{align-items:flex-end;padding-bottom:90px}
 }
 
+/* Phone contact bar + "see all projects" */
+.m-cta{display:none}
+.pf-more{display:none}
+@media (max-width:900px){
+  .f input,.f select,.f textarea,.f .file-drop{font-size:16px} /* 16px stops iPhone zooming into fields */
+  .menu-toggle{width:44px;height:44px;flex-direction:column}
+  .m-cta{display:flex;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--hbg);backdrop-filter:blur(16px);border-top:1px solid var(--line);transition:transform .3s ease}
+  .m-cta.hide{transform:translateY(110%)}
+  .m-cta .btn{flex:1;justify-content:center;min-height:46px}
+  footer{padding-bottom:96px !important}
+  .footer-col li a,.footer-bottom a{display:inline-block;padding:10px 0}
+  .m-cta .btn{white-space:nowrap}
+}
+@media (max-width:639px){
+  .pf-gallery.collapsed > :nth-child(n+4){display:none}
+  .pf-more{display:flex;width:100%;justify-content:center;margin-top:20px;min-height:46px}
+}
+
 @media (max-width:560px){
-  .steps,.metrics-grid,.stack-grid,.f-row{grid-template-columns:1fr}
-  section{padding:80px 0}
-  .portfolio-band{padding:80px 0}
+  .steps,.metrics-grid,.f-row{grid-template-columns:1fr}
+  .stack-grid{grid-template-columns:1fr 1fr;gap:18px 14px}
+  .stack-box{padding:22px 18px}
+  .card{padding:26px 22px 22px}
+  .card-top{margin-bottom:16px}
+  .step{padding:22px 20px}
+  .engage-card{padding:24px 20px}
+  .head{margin-bottom:34px}
+  .card-badge,.head-tag,.eyebrow,.cta-pill,.engage-tag,.wa-direct-box small{font-size:.75rem}
+  .card-tags span,.pf-tag-pill{font-size:.78rem;padding:5px 11px}
+  .stack-pills span{font-size:.8rem}
+  .f label{font-size:.75rem}
+  .metric span{font-size:.88rem}
+  .footer-bottom{font-size:.85rem}
+  .btn{min-height:44px}
+  section{padding:64px 0}
+  .portfolio-band{padding:64px 0}
   .pf-nav-btn{padding:11px 16px;font-size:.85rem}
   .tog{padding:8px 12px;font-size:.76rem}
   .logo{font-size:.95rem}
@@ -638,10 +693,10 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 `;
 
 const METRICS = [
-  { value: "99.9%", label: "Production uptime SLA across deployed cloud portals" },
-  { value: "< 45 ms", label: "Global edge API latency via Cloudflare infrastructure" },
-  { value: "100%", label: "Full Git source code & IP ownership transferred on handover" },
-  { value: "7+ Live", label: "Enterprise web, mobile & 3D commerce systems in production" },
+  { value: "7", label: "Live client products you can open and try below" },
+  { value: "24 h", label: "Written response to every project brief" },
+  { value: "Weekly", label: "Staging releases every Friday during a build" },
+  { value: "100%", label: "Source code & IP ownership transferred on handover" },
 ];
 
 const PRODUCTS = [
@@ -698,12 +753,12 @@ const TECH_STACK = [
   {
     area: "Backend & APIs",
     icon: <Server size={14} />,
-    items: ["Node.js", "Python / FastAPI", "C++ Core", "REST & WebSockets", "Multi-Tenant Auth"],
+    items: ["Node.js", "Python / FastAPI", "REST & WebSockets", "Multi-Tenant Auth"],
   },
   {
     area: "Data & AI Systems",
     icon: <Cpu size={14} />,
-    items: ["PostgreSQL", "MongoDB Atlas", "SQLite Edge", "PyTorch", "Ollama / Local RAG"],
+    items: ["PostgreSQL", "MongoDB Atlas", "SQLite Edge", "PyTorch", "Private RAG search"],
   },
   {
     area: "Cloud & Security",
@@ -754,6 +809,24 @@ const FOCUS_OPTIONS = [
   "Cloud cost & zero-egress migration",
 ];
 
+const BUDGET_OPTIONS = [
+  "Not sure yet",
+  "Under ₹5 Lakh / $6k",
+  "₹5–15 Lakh / $6k–18k",
+  "₹15–50 Lakh / $18k–60k",
+  "₹50 Lakh+ / $60k+",
+];
+
+const MAX_FILES = 3;
+const MAX_UPLOAD_MB = 10;
+const FILE_ACCEPT = ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.csv,.txt,.md,.png,.jpg,.jpeg,.webp,.zip";
+
+function formatBytes(n) {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MB`;
+}
+
 const TIMELINE_OPTIONS = [
   "Immediate (Within 2 weeks)",
   "This Month (2–4 weeks)",
@@ -761,7 +834,7 @@ const TIMELINE_OPTIONS = [
   "Exploring Architecture & Pricing",
 ];
 
-const NAV_ITEMS = [["products", "Software"], ["portfolio", "Portfolio"], ["process", "Process"], ["audit", "Book Technical Call"]];
+const NAV_ITEMS = [["products", "Software"], ["portfolio", "Portfolio"], ["process", "Process"], ["audit", "Contact"]];
 
 let threePromise = null;
 function loadThree() {
@@ -866,7 +939,7 @@ function ThreeScene() {
         };
         size();
 
-        let mx = 0, my = 0, target = 0, prog = 0;
+        let mx = 0, my = 0, target = 0, prog = 0, fade = 1;
         const onPointerMove = (e) => {
           mx = e.clientX / window.innerWidth - 0.5;
           my = e.clientY / window.innerHeight - 0.5;
@@ -874,6 +947,13 @@ function ThreeScene() {
         const onScroll = () => {
           const h = document.documentElement.scrollHeight - window.innerHeight;
           target = h > 0 ? window.scrollY / h : 0;
+          // Keep the shape behind the hero only, so it never sits under body text.
+          const vh = window.innerHeight;
+          const floor = window.innerWidth <= 900 ? 0 : 0.12;
+          const k = Math.min(1, Math.max(0, (window.scrollY - vh * 0.45) / (vh * 0.6)));
+          fade = 1 - k * (1 - floor);
+          canvas.style.opacity = fade.toFixed(3);
+          canvas.style.visibility = fade === 0 ? "hidden" : "visible";
         };
 
         window.addEventListener("resize", size);
@@ -885,6 +965,7 @@ function ThreeScene() {
 
         const frame = (t) => {
           rafId = requestAnimationFrame(frame);
+          if (fade === 0) return; // hidden: skip rendering to save battery
           prog += (target - prog) * 0.06;
           const wide = window.innerWidth > 900;
           const s = wide ? 1 : 0.72;
@@ -909,6 +990,7 @@ function ThreeScene() {
           window.removeEventListener("resize", size);
           window.removeEventListener("pointermove", onPointerMove);
           window.removeEventListener("scroll", onScroll);
+          canvas.style.opacity = ""; canvas.style.visibility = "";
           colorsRef.current = null;
           [knot, core, ring, ring2].forEach((m) => m.geometry.dispose());
           [knotMat, coreMat, ringMat].forEach((m) => m.dispose());
@@ -930,6 +1012,17 @@ const getInitialTheme = () => {
 
 export default function App() {
   const [theme, setTheme] = useState(getInitialTheme);
+  const [showAllWork, setShowAllWork] = useState(false);
+  const [ctaHidden, setCtaHidden] = useState(false);
+
+  // Hide the phone contact bar while the contact form itself is on screen.
+  useEffect(() => {
+    const el = document.getElementById("audit");
+    if (!el || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(([e]) => setCtaHidden(e.isIntersecting), { threshold: 0.05 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const [activeId, setActiveId] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const savedScroll = useRef(0);
@@ -938,11 +1031,17 @@ export default function App() {
     name: "",
     company: "",
     email: "",
+    phone: "",
     focus: FOCUS_OPTIONS[0],
     timeline: TIMELINE_OPTIONS[0],
+    budget: BUDGET_OPTIONS[0],
     notes: "",
   });
-  const [msg, setMsg] = useState({ text: "", error: false, waUrl: "" });
+  const [files, setFiles] = useState([]);
+  const [msg, setMsg] = useState({ text: "", error: false });
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [submitting, setSubmitting] = useState(false);
+  const [submitted, setSubmitted] = useState(null); // { ref, name }
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -1024,38 +1123,53 @@ export default function App() {
     if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
   }, []);
 
-  const handleSubmit = (e) => {
+  const addFiles = (list) => {
+    const next = [...files, ...Array.from(list || [])].slice(0, MAX_FILES);
+    const total = next.reduce((n, f) => n + f.size, 0);
+    if (total > MAX_UPLOAD_MB * 1024 * 1024) {
+      setFieldErrors((fe) => ({ ...fe, files: `Attachments must be ${MAX_UPLOAD_MB} MB or less in total.` }));
+      return;
+    }
+    setFieldErrors((fe) => ({ ...fe, files: undefined }));
+    setFiles(next);
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     const name = form.name.trim();
     const email = form.email.trim();
-    if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
-      setMsg({ text: "Please enter your full name and a valid work email address.", error: true, waUrl: "" });
+    const errs = {};
+    if (name.length < 2) errs.name = "Please enter your full name.";
+    if (!/^\S+@\S+\.\S+$/.test(email)) errs.email = "Please enter a valid email address.";
+    setFieldErrors(errs);
+    if (Object.keys(errs).length) {
+      setMsg({ text: "Please check the highlighted fields.", error: true });
       return;
     }
 
-    const lines = [
-      "*NEW TECHNICAL CONSULTATION — BLUXURY TECH*",
-      "--------------------------------",
-      `*Name:* ${name}`,
-      form.company.trim() ? `*Company:* ${form.company.trim()}` : null,
-      `*Work Email:* ${email}`,
-      `*Focus:* ${form.focus}`,
-      `*Target Timeline:* ${form.timeline}`,
-      form.notes.trim() ? `*Project Brief:* ${form.notes.trim()}` : null,
-      "--------------------------------",
-      "Sent via bluxurytech.com",
-    ].filter(Boolean);
+    const body = new FormData(e.currentTarget);
+    body.delete("files");
+    files.forEach((f) => body.append("files", f, f.name));
 
-    const waUrl = buildWhatsAppUrl(lines.join("\n"));
-    setMsg({
-      text: `Opening WhatsApp to send your brief directly to our engineering lead (+91 78938 28468)...`,
-      error: false,
-      waUrl,
-    });
-
-    const popup = window.open(waUrl, "_blank", "noopener,noreferrer");
-    if (!popup) {
-      window.location.href = waUrl;
+    setSubmitting(true);
+    setMsg({ text: "Sending your brief securely…", error: false });
+    try {
+      const res = await fetch("/api/leads", { method: "POST", body });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFieldErrors(data.details || {});
+        setMsg({ text: data.error || "We couldn't send your brief. Please try again.", error: true });
+        return;
+      }
+      setSubmitted({ ref: data.ref, name });
+      setMsg({ text: "", error: false });
+      setForm((f) => ({ ...f, name: "", company: "", email: "", phone: "", notes: "" }));
+      setFiles([]);
+    } catch {
+      setMsg({ text: "Network error — please check your connection, or message us on WhatsApp.", error: true });
+    } finally {
+      setSubmitting(false);
     }
   };
 
@@ -1142,21 +1256,20 @@ export default function App() {
           <div className="wrap" style={{ width: "100%" }}>
             <div className="eyebrow">
               <span className="eyebrow-pulse" />
-              <span>B Luxury Enterprise </span>
+              <span>Software &amp; AI engineering · India</span>
             </div>
-            <h1>Autonomous AI &amp; luxury-grade software built to scale.</h1>
-            <p>We architect high-precision web platforms, native iOS &amp; Android applications, and autonomous AI agent pipelines for ambitious enterprises.</p>
+            <h1>Custom software &amp; AI, built to scale.</h1>
+            <p>We design and build web platforms, iOS &amp; Android apps and AI automation for growing businesses, with fixed scopes, weekly releases and full code ownership.</p>
             <div className="row">
               <button type="button" className="btn wa-btn" onClick={() => jump("audit")}>
                 <MessageSquare size={16} />
                 Book technical call
               </button>
               <button type="button" className="btn ghost" onClick={() => jump("portfolio")}>
-                Explore shipped systems
+                See our work
               </button>
             </div>
           </div>
-          <div className="hint">Move your cursor and scroll to interact with the 3D architecture</div>
         </div>
 
         {/* Operational Credibility Metrics */}
@@ -1178,7 +1291,7 @@ export default function App() {
             <div className="head">
               <span className="head-tag"><Sparkles size={13} /> Core Engineering Capabilities</span>
               <h2>Full-stack software &amp; AI systems built for production</h2>
-              <p>Every platform is engineered from the ground up for security, sub-50ms edge performance, and measurable operational ROI.</p>
+              <p>Every platform is built for security, speed and measurable business results.</p>
             </div>
 
             <div className="grid">
@@ -1216,11 +1329,16 @@ export default function App() {
               <h2>Recent production work</h2>
               <p>Real systems engineered and deployed by our team. Click any project card to launch the live interactive build full-screen.</p>
             </div>
-            <div className="pf-gallery">
+            <div className={`pf-gallery${showAllWork ? "" : " collapsed"}`}>
               {PROJECTS.map((p, i) => (
                 <ProjectCard key={p.id} project={p} onOpen={open} index={i} />
               ))}
             </div>
+            {!showAllWork && PROJECTS.length > 3 && (
+              <button type="button" className="btn ghost pf-more" onClick={() => setShowAllWork(true)}>
+                See all {PROJECTS.length} projects
+              </button>
+            )}
           </div>
         </section>
 
@@ -1272,10 +1390,10 @@ export default function App() {
             <div className="cta">
               <div>
                 <div className="cta-pill">
-                  <MessageSquare size={13} /> Direct WhatsApp Engineering Desk
+                  <MessageSquare size={13} /> Engineering Intake Desk
                 </div>
                 <h2>Book a technical &amp; architecture call</h2>
-                <p>Complete the project brief and submit—your structured requirements are routed immediately to our lead architect on WhatsApp for priority scheduling.</p>
+                <p>Submit your project brief and attach any specs or RFPs. It goes straight to our engineering team, and you get a reference number plus a written response within 24 hours.</p>
 
                 <div className="trust-points">
                   <div><ShieldCheck size={18} /> <span>NDA-ready consultations &amp; 100% client IP ownership</span></div>
@@ -1298,18 +1416,61 @@ export default function App() {
                     <ArrowUpRight size={14} />
                   </a>
                 </div>
+
+                <div className="wa-direct-box">
+                  <div>
+                    <small>Email Our Team</small>
+                    <strong>{CONTACT_EMAIL}</strong>
+                  </div>
+                  <a
+                    href={gmailUrl("Project enquiry — BLuxury Tech")}
+                    {...GMAIL_LINK}
+                    className="btn ghost tog"
+                  >
+                    Send email
+                    <Mail size={14} />
+                  </a>
+                </div>
               </div>
 
+              {submitted ? (
+                <div className="lead-ok" role="status">
+                  <CheckCircle2 size={34} color="var(--green)" />
+                  <h3>Thanks, {submitted.name.split(" ")[0]} — your brief is in.</h3>
+                  <p>Your reference number is</p>
+                  <span className="ref">{submitted.ref}</span>
+                  <p>A senior engineer will review it and reply from <a href={gmailUrl(`Project brief ${submitted.ref}`)} {...GMAIL_LINK}>{CONTACT_EMAIL}</a> within 24 hours. Quote this reference in any follow-up.</p>
+                  <div className="row">
+                    <a
+                      href={buildWhatsAppUrl(`Hello BLuxury Tech, I just submitted a project brief (ref ${submitted.ref}).`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn wa-btn"
+                    >
+                      <MessageSquare size={16} /> Follow up on WhatsApp
+                    </a>
+                    <button type="button" className="btn ghost tog" onClick={() => setSubmitted(null)}>
+                      Send another brief
+                    </button>
+                  </div>
+                </div>
+              ) : (
               <form className="f" onSubmit={handleSubmit} noValidate>
+                <div className="hp" aria-hidden="true">
+                  <label htmlFor="w">Website</label>
+                  <input id="w" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                </div>
                 <div className="f-row">
                   <div className="fld">
                     <label htmlFor="n">Full name *</label>
-                    <input id="n" name="name" type="text" placeholder="Arjun Sharma" autoComplete="name"
+                    <input id="n" name="name" type="text" placeholder="Arjun Sharma" autoComplete="name" maxLength={120}
+                      aria-invalid={!!fieldErrors.name}
                       value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} />
+                    {fieldErrors.name && <span className="fld-err">{fieldErrors.name}</span>}
                   </div>
                   <div className="fld">
                     <label htmlFor="c">Company / Organization</label>
-                    <input id="c" name="company" type="text" placeholder="Acme Enterprises" autoComplete="organization"
+                    <input id="c" name="company" type="text" placeholder="Acme Enterprises" autoComplete="organization" maxLength={160}
                       value={form.company} onChange={(e) => setForm((f) => ({ ...f, company: e.target.value }))} />
                   </div>
                 </div>
@@ -1317,14 +1478,33 @@ export default function App() {
                 <div className="f-row">
                   <div className="fld">
                     <label htmlFor="e">Work email *</label>
-                    <input id="e" name="email" type="email" placeholder="you@company.com" autoComplete="email"
+                    <input id="e" name="email" type="email" placeholder="you@company.com" autoComplete="email" maxLength={254}
+                      aria-invalid={!!fieldErrors.email}
                       value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} />
+                    {fieldErrors.email && <span className="fld-err">{fieldErrors.email}</span>}
                   </div>
+                  <div className="fld">
+                    <label htmlFor="ph">Phone / WhatsApp</label>
+                    <input id="ph" name="phone" type="tel" placeholder="+91 98765 43210" autoComplete="tel" maxLength={32}
+                      aria-invalid={!!fieldErrors.phone}
+                      value={form.phone} onChange={(e) => setForm((f) => ({ ...f, phone: e.target.value }))} />
+                    {fieldErrors.phone && <span className="fld-err">{fieldErrors.phone}</span>}
+                  </div>
+                </div>
+
+                <div className="f-row">
                   <div className="fld">
                     <label htmlFor="t">Target timeline</label>
                     <select id="t" name="timeline" value={form.timeline}
                       onChange={(e) => setForm((f) => ({ ...f, timeline: e.target.value }))}>
                       {TIMELINE_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
+                    </select>
+                  </div>
+                  <div className="fld">
+                    <label htmlFor="b">Estimated budget</label>
+                    <select id="b" name="budget" value={form.budget}
+                      onChange={(e) => setForm((f) => ({ ...f, budget: e.target.value }))}>
+                      {BUDGET_OPTIONS.map((o) => <option key={o} value={o}>{o}</option>)}
                     </select>
                   </div>
                 </div>
@@ -1339,28 +1519,61 @@ export default function App() {
 
                 <div className="fld">
                   <label htmlFor="m">Project brief or current bottleneck</label>
-                  <textarea id="m" name="notes" placeholder="Briefly describe your product, users, or workflow you want to automate..."
+                  <textarea id="m" name="notes" maxLength={5000} placeholder="Briefly describe your product, users, or workflow you want to automate..."
                     value={form.notes} onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))} />
                 </div>
 
-                <button type="submit" className="btn wa-btn">
-                  <MessageSquare size={17} />
-                  Send Brief Directly to WhatsApp
+                <div className="fld">
+                  <label htmlFor="files">Attachments (optional)</label>
+                  <label className="file-drop"
+                    onDragOver={(e) => e.preventDefault()}
+                    onDrop={(e) => { e.preventDefault(); addFiles(e.dataTransfer.files); }}>
+                    <input id="files" name="files" type="file" multiple accept={FILE_ACCEPT}
+                      onChange={(e) => { addFiles(e.target.files); e.target.value = ""; }}
+                      disabled={files.length >= MAX_FILES} />
+                    <ArrowUpRight size={16} />
+                    <span>
+                      {files.length >= MAX_FILES
+                        ? `Maximum ${MAX_FILES} files attached`
+                        : `RFP, spec, wireframes — PDF, Office, images or ZIP, up to ${MAX_UPLOAD_MB} MB`}
+                    </span>
+                  </label>
+                  {files.length > 0 && (
+                    <ul className="file-list">
+                      {files.map((f, i) => (
+                        <li key={`${f.name}-${i}`}>
+                          <span>{f.name} · {formatBytes(f.size)}</span>
+                          <button type="button" onClick={() => setFiles((fs) => fs.filter((_, j) => j !== i))}>Remove</button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {fieldErrors.files && <span className="fld-err">{fieldErrors.files}</span>}
+                </div>
+
+                <button type="submit" className="btn wa-btn" disabled={submitting}>
+                  <ArrowUpRight size={17} />
+                  {submitting ? "Sending…" : "Submit Project Brief"}
                 </button>
 
-                <div className={`msg${msg.error ? " err" : ""}`} role="status">
+                <div className={`msg${msg.error ? " err" : ""}`} role="status" aria-live="polite">
                   {msg.text}
-                  {msg.waUrl && (
-                    <a href={msg.waUrl} target="_blank" rel="noopener noreferrer">
-                      Open WhatsApp manually
-                    </a>
-                  )}
                 </div>
               </form>
+              )}
             </div>
           </div>
         </section>
       </main>
+
+      <div className={`m-cta${ctaHidden ? " hide" : ""}`} role="region" aria-label="Quick contact">
+        <a className="btn ghost" href={buildWhatsAppUrl("Hello BLuxury Tech, I'd like to discuss a project.")} target="_blank" rel="noopener noreferrer">
+          <MessageSquare size={16} /> WhatsApp
+        </a>
+        <button type="button" className="btn wa-btn" onClick={() => jump("audit")}>
+          Book a call
+        </button>
+      </div>
 
       <footer>
         <div className="footer-grid">
@@ -1387,17 +1600,19 @@ export default function App() {
           <div className="footer-col">
             <h4>Company &amp; Direct Desk</h4>
             <ul>
+              <li><a href={gmailUrl()} {...GMAIL_LINK}>{CONTACT_EMAIL}</a></li>
               <li><a href={buildWhatsAppUrl("Hello BLuxury Tech, I'd like to schedule a technical call.")} target="_blank" rel="noopener noreferrer">WhatsApp (+91 78938 28468)</a></li>
               <li><a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer">BLuxury Social App</a></li>
               <li><a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer">Instagram (@bluxurytech)</a></li>
-              <li><a href="#audit" onClick={(e) => { e.preventDefault(); jump("audit"); }}>Book Technical Call</a></li>
+              <li><a href="#audit" onClick={(e) => { e.preventDefault(); jump("audit"); }}>Book a technical call</a></li>
+              <li><a href="/privacy">Privacy policy</a></li>
             </ul>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} B Luxury Private Limited. All rights reserved. · <a href="/privacy.html">Privacy Policy</a></span>
-          <span>India · Serving Global Enterprise Clients</span>
+          <span>© {new Date().getFullYear()} B Luxury Private Limited. All rights reserved.</span>
+          <span>Based in India · Working with clients worldwide · <a href="/privacy">Privacy</a></span>
         </div>
       </footer>
     </>

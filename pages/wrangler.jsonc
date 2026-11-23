@@ -1,0 +1,10 @@
+// Config for the "bluxuryteck" Cloudflare Pages project, which serves
+// bluxurytech.com. Deploy with:  npm run deploy:pages  (from the project root)
+// The static site comes from the Vite build; /api/* is forwarded to the
+// "bluxurytech" Worker (deployed with `npm run deploy`).
+{
+  "name": "bluxuryteck",
+  "pages_build_output_dir": "out",
+  "compatibility_date": "2026-11-01",
+  "services": [{ "binding": "API", "service": "bluxurytech" }]
+}

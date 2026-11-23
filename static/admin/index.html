@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <title>Sales console · BLuxury Tech</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script>
+    // Apply the saved theme before first paint (same key the website uses)
+    try {
+      var t = localStorage.getItem("blt-theme");
+      if (t !== "dark" && t !== "light") t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="/admin/tw.css" />
+  <link rel="stylesheet" href="/admin/admin.css" />
+</head>
+<body>
+  <div id="app"><div class="adm-login"><div class="adm-muted">Loading…</div></div></div>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

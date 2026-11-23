@@ -1,0 +1,51 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bluxurytech",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  // The React site (vite build -> dist/client) is served as static assets.
+  // Unknown paths (e.g. /admin) fall back to index.html; /api/* hits the Worker first.
+  "assets": {
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Lead database
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bluxurytech-leads",
+      "database_id": "b8a42bc0-5b94-46f3-a7c8-068a88bba4f1",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Lead attachments (RFPs, specs, screenshots)
+  "r2_buckets": [
+    { "binding": "FILES", "bucket_name": "bluxurytech-lead-files" }
+  ],
+
+  // LeadHub: live WebSocket feed for the admin dashboard
+  // RateLimiter: per-IP throttling of the public lead form
+  "durable_objects": {
+    "bindings": [
+      { "name": "LEAD_HUB", "class_name": "LeadHub" },
+      { "name": "RATE_LIMITER", "class_name": "RateLimiter" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["LeadHub", "RateLimiter"] }
+  ],
+
+  "vars": {
+    "MAX_UPLOAD_MB": "10",
+    "LEAD_LIMIT_PER_HOUR": "5",      // form submissions per visitor IP per hour
+    "LOGIN_LIMIT_PER_15MIN": "8"     // admin sign-in attempts per IP per 15 minutes
+  }
+  // Secrets (set with `wrangler secret put`, or .dev.vars locally):
+  //   ADMIN_PASSWORD_HASH – hashed /admin password (set with `npm run set-admin-password`)
+  //   SESSION_SECRET   – random string used to sign admin session cookies
+}

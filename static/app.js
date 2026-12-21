@@ -524,12 +524,11 @@
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
 function close(fromPop){if(!open)return;open=false;if(ov){ov.remove();ov=null}document.documentElement.classList.remove('pv-lock');if(!fromPop&&location.hash==='#phone-full')history.back();if(last&&last.focus)last.focus()}
 function show(src,title,from){if(open)return;open=true;last=from||null;ov=document.createElement('div');ov.className='pv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label',title);
-ov.innerHTML='<div class="pv-phone"><div class="pv-bar"><button type="button" class="pv-back" aria-label="Back">&#8249; Back</button><b>'+esc(title)+'</b><a class="pv-ext" href="'+esc(src)+'" target="_blank" rel="noopener noreferrer">Open in tab</a></div><iframe class="pv-frame" src="'+esc(src)+'" title="'+esc(title)+'" allow="clipboard-write; camera; microphone" referrerpolicy="no-referrer"></iframe></div>';
+ov.innerHTML='<div class="pv-phone"><div class="pv-bar"><button type="button" class="pv-back" aria-label="Back">&#8249; Back</button><b>'+esc(title)+'</b><span></span></div><iframe class="pv-frame" src="'+esc(src)+'" title="'+esc(title)+'" allow="clipboard-write; camera; microphone" referrerpolicy="no-referrer"></iframe></div>';
 document.body.appendChild(ov);document.documentElement.classList.add('pv-lock');
 ov.querySelector('.pv-back').addEventListener('click',function(){close(false)});
 ov.addEventListener('click',function(e){if(e.target===ov)close(false)});
 history.pushState({pv:1},'','#phone-full')}
 var sb=document.getElementById('pvOpen');if(sb)sb.addEventListener('click',function(){show(SOCIAL,'Bluxury Social',sb)});
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="vendor-client-ai-booking"]');if(!a||a.closest('.pv'))return;if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1)return;e.preventDefault();show(a.href,'Book an appointment',a)});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close(false)});
 window.addEventListener('popstate',function(){if(open)close(true)});})();

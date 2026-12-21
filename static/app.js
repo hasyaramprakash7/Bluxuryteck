@@ -513,4 +513,7 @@
     requestAnimationFrame(frame);
   }
   startScene();
+  // Live app inside a phone frame: draw it at phone size and scale it to fit the screen
+  function fitLive() { document.querySelectorAll(".dev-screen[data-live]").forEach(function (box) { var f = box.querySelector("iframe"); if (!f || !box.clientWidth) return; var base = Number(box.getAttribute("data-live")) || 390, k = box.clientWidth / base; f.style.width = base + "px"; f.style.height = Math.round(box.clientHeight / k) + "px"; f.style.transform = "scale(" + k + ")"; }); }
+  fitLive(); window.addEventListener("resize", fitLive); window.addEventListener("load", fitLive);
 })();

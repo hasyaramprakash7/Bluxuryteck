@@ -67,7 +67,7 @@
   }
 
   // Fill WhatsApp / Gmail links from data attributes
-  $$("[data-wa]").forEach(function (a) { a.href = waUrl(a.getAttribute("data-wa")); });
+  $$("[data-wa]").forEach(function (a) { a.href = "https://wa.me/" + (a.getAttribute("data-wa-num") || WHATSAPP_NUMBER) + "?text=" + encodeURIComponent(a.getAttribute("data-wa")); });
   $$("[data-gmail]").forEach(function (a) { a.href = gmailUrl(a.getAttribute("data-gmail")); });
   $("#year").textContent = new Date().getFullYear();
 

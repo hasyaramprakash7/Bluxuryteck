@@ -556,3 +556,10 @@ body.wa-immersive .wa-stage .wa-frame{top:0;height:100%}
 .wab-sign,.wab-sign:hover{background:#4a1d85;border-color:#4a1d85;color:#fff}
 .wab-m.out{background:#6b2fb3}.wab-av{background:#6b2fb3}.wab-visit b{color:#6b2fb3}
 @media (max-width:900px){.menu-toggle{margin-left:auto}}
+/* WhatsApp banner: back to the dark purple box */
+.wab{background:radial-gradient(120% 140% at 85% 0%,#3a1c63 0%,#1b0d2e 55%,#120820 100%);box-shadow:0 30px 70px -30px rgba(27,13,46,.7)}
+.wab:hover{box-shadow:0 38px 80px -30px rgba(27,13,46,.85)}
+.wab-tag{color:#cdb8ff}.wab h2 em{color:#c9b3ff}
+.wab-cta{color:#1b0d2e}
+.wab-sign,.wab-sign:hover{background:#7b3fe4;border-color:#7b3fe4;color:#fff}
+.wab-m.out{background:#2a1244}.wab-av{background:#1b0d2e}.wab-visit b{color:#6b2fb3}

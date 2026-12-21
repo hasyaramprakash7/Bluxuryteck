@@ -358,10 +358,10 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 @media (prefers-reduced-motion:reduce){.pf-card,.pf-shimmer{animation:none}}
 
 /* Bluxury WhatsApp Enterprising product band */
-.wa-band{padding:84px 0;border-block:1px solid var(--line);background:var(--pf-band-bg)}
+.wa-band{padding:110px 0;border-block:1px solid var(--line);background:var(--pf-band-bg)}
 .wa-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(260px,.8fr);gap:48px;align-items:start}
-.wa-copy h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;margin:14px 0 16px}
-.wa-lead{color:var(--mut);font-size:1.05rem;line-height:1.65;margin:0 0 20px}
+.wa-copy h2{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.1;margin:14px 0 16px}
+.wa-lead{color:var(--mut);font-size:1.12rem;line-height:1.65;margin:0 0 20px}
 .wa-points{list-style:none;padding:0;margin:0 0 26px;display:grid;gap:10px}
 .wa-points li{display:flex;gap:10px;align-items:flex-start}
 .wa-points svg{color:var(--green);flex:none;margin-top:3px}
@@ -384,5 +384,10 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 .wa-b.in{align-self:flex-start;background:var(--pf-card-bg);border:1px solid var(--line)}
 .wa-b.out{align-self:flex-end;background:var(--green);color:#fff}
 @media (max-width:900px){.wa-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.wa-band@media (max-width:900px){.wa-band{padding:56px 0}.wa-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:900px){.wa-band{padding:56px 0}.wa-grid{grid-template-columns:minmax(0,1fr);gap:32px}}
 @media (max-width:520px){.wa-feats{grid-template-columns:minmax(0,1fr)}.wa-copy .btn{width:100%;justify-content:center}}
+.soc-band{padding:48px 0;border-bottom:1px solid var(--line)}
+.soc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:36px;align-items:center}
+.soc-copy h2{font-size:clamp(1.5rem,3vw,2rem);margin:12px 0}
+.soc-feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.soc-band{padding:40px 0}.soc-grid{grid-template-columns:minmax(0,1fr);gap:22px}.soc-feats{grid-template-columns:minmax(0,1fr)}.soc-copy .btn{width:100%;justify-content:center}}

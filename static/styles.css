@@ -604,3 +604,10 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 /* mobile bottom bar: three buttons */
 @media (max-width:900px){.m-cta .btn{padding-inline:10px;font-size:.84rem}.m-cta .m-sign{flex:0 0 auto;min-width:78px;display:inline-flex}}
 a.m-sign.pf-nav-btn.sign-btn{background:#1b0d2e;border-color:#1b0d2e;color:#fff}
+/* details card buttons: one line on phones */
+.wad-row{flex-wrap:nowrap}
+.wad .wab-sec-btn{white-space:nowrap}
+@media (max-width:560px){.wad-row{gap:8px}.wad .wad-sign{flex:0 0 auto;padding:12px 18px}.wad .wad-open{flex:1 1 auto;padding:12px 8px;font-size:.8rem}}
+@media (max-width:360px){.wad .wad-open{font-size:.74rem}.wad .wad-sign{padding:12px 14px}}
+/* bottom bar: three buttons fit inside the screen */
+@media (max-width:900px){.m-cta{gap:6px;padding-left:10px;padding-right:10px}.m-cta .btn{min-width:0;padding-inline:8px;font-size:.8rem;flex:1 1 0}.m-cta .btn svg{display:none}.m-cta .m-sign{flex:0 0 72px;min-width:0}.m-cta .btn.wa-btn{flex:1.5 1 0}}

@@ -476,3 +476,15 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 .wa-strip h2{margin:6px 0 0;font-size:clamp(1.25rem,2.4vw,1.7rem)}
 .wa-strip .row{margin:0}
 .wa-frame{display:block;width:100%;height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:520px;border:0;background:#fff}
+
+/* sticky sign-in bar for the embedded desk site */
+.wa-full{--hdr:68px;--bar:56px}
+.wa-title{padding-block:22px 14px}.wa-title h2{margin:6px 0 0;font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.wa-bar{position:sticky;top:var(--hdr);z-index:30;background:var(--pf-band-bg);border-block:1px solid var(--line)}
+.wa-bar-in{display:flex;align-items:center;justify-content:center;gap:10px;height:var(--bar)}
+.wa-bar .btn{white-space:nowrap;padding:9px 18px;font-size:.88rem}
+.wa-bar .sm{display:none}
+.wa-frame{height:calc(100vh - var(--hdr) - var(--bar));height:calc(100svh - var(--hdr) - var(--bar))}
+@media (max-width:620px){.wa-bar-in{gap:6px;padding-inline:10px}.wa-bar .btn{flex:1 1 0;min-width:0;padding:9px 8px;font-size:.8rem;justify-content:center}.wa-bar .lg{display:none}.wa-bar .sm{display:inline}}
+.wa-full{--hdr:69px;--bar:58px}.wa-bar-in{height:56px}
+@media (max-width:900px){.wa-full{--hdr:65px}.wa-frame{height:calc(100svh - var(--hdr) - var(--bar) - 66px)}}

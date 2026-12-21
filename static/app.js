@@ -518,3 +518,16 @@
   fitLive(); window.addEventListener("resize", fitLive); window.addEventListener("load", fitLive);
 
 })();
+
+/* Bluxury Social: full phone screen with Back */
+(function(){var btn=document.getElementById('pvOpen');if(!btn)return;var ov=null,open=false,src='https://bluxury-social-media.pages.dev/';
+function close(fromPop){if(!open)return;open=false;if(ov){ov.remove();ov=null}document.documentElement.classList.remove('pv-lock');if(!fromPop&&location.hash==='#social-full')history.back();btn.focus&&btn.focus()}
+function show(){if(open)return;open=true;ov=document.createElement('div');ov.className='pv';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Bluxury Social full screen');
+ov.innerHTML='<div class="pv-phone"><div class="pv-bar"><button type="button" class="pv-back" aria-label="Back">&#8249; Back</button><b>Bluxury Social</b><span></span></div><iframe class="pv-frame" src="'+src+'" title="Bluxury Social full screen" allow="clipboard-write; camera; microphone" referrerpolicy="no-referrer"></iframe></div>';
+document.body.appendChild(ov);document.documentElement.classList.add('pv-lock');
+ov.querySelector('.pv-back').addEventListener('click',function(){close(false)});
+ov.addEventListener('click',function(e){if(e.target===ov)close(false)});
+history.pushState({pv:1},'','#social-full')}
+btn.addEventListener('click',show);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close(false)});
+window.addEventListener('popstate',function(){if(open)close(true)});})();

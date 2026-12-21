@@ -571,3 +571,16 @@ body.wa-immersive .wa-stage .wa-frame{top:0;height:100%}
 a.pf-nav-btn.sign-btn,a.pf-nav-btn.sign-btn:hover,.wab .wab-sec-btn.wab-sign{background:#1b0d2e;border-color:#1b0d2e;color:#fff}
 a.pf-nav-btn.sign-btn:hover,.wab .wab-sec-btn.wab-sign:hover{background:#2a1244;border-color:#2a1244}
 .wab .wab-sec-btn.wab-sign{border-color:rgba(255,255,255,.55)}
+
+/* Social phone: wider virtual screen so it is not zoomed; full-screen phone view */
+.soc-dev .iphone{width:min(340px,92vw)}
+.pv-open{margin-top:14px;flex-basis:auto}
+.soc-dev{flex-wrap:wrap}.soc-dev .pv-open{order:6}
+html.pv-lock,html.pv-lock body{overflow:hidden}
+.pv{position:fixed;inset:0;z-index:99999;background:rgba(8,6,16,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
+.pv-phone{display:flex;flex-direction:column;width:min(100vw,430px);height:min(100dvh,900px);background:#fff;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+@media (min-width:600px){.pv-phone{border-radius:34px;height:min(94dvh,900px);border:8px solid #111}}
+.pv-bar{flex:none;display:grid;grid-template-columns:90px 1fr 90px;align-items:center;height:46px;background:#1b0d2e;color:#fff;padding:0 6px;font-size:.92rem;text-align:center}
+.pv-back{justify-self:start;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
+.pv-back:hover{background:rgba(255,255,255,.26)}
+.pv-frame{flex:1;width:100%;border:0;background:#fff}

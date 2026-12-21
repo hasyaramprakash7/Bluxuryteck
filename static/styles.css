@@ -535,3 +535,10 @@ body.wa-immersive .wa-stage .wa-frame{top:0;height:100%}
 /* Sign in is for the desk (business admin): violet like the desk */
 .btn.pf-nav-btn{background:linear-gradient(135deg,#6b2fb3,#2a1244);color:#fff;border-color:transparent;box-shadow:0 10px 24px -12px rgba(75,31,122,.7)}
 .btn.pf-nav-btn:hover{background:linear-gradient(135deg,#7d3fc9,#341656);color:#fff}
+
+/* logo: gold B Luxury lockup in a straight line; Sign in (admin) in violet */
+.logo{gap:8px}.logo-img{display:block;height:34px;width:auto}.logo i{font-family:Syne,sans-serif;font-size:.82rem;letter-spacing:.2em;color:#7b3fe4;align-self:center;margin-top:3px}
+.sign-btn,.sign-btn:hover{background:#6b2fb3;border-color:#6b2fb3;color:#fff}.sign-btn:hover{background:#5a24a0;border-color:#5a24a0}
+.wab-sign{background:#7b3fe4;border-color:#7b3fe4}.wab-sign:hover{background:#6b2fb3}
+@media (max-width:520px){.logo-img{height:28px}.logo i{font-size:.72rem}}
+.logo-img{height:42px}@media (max-width:520px){.logo-img{height:32px}}

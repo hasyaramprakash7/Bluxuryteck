@@ -501,3 +501,34 @@ header{transition:transform .25s ease}
 .wa-stage .wa-frame{bottom:auto;height:calc(100% - var(--hdr) - var(--bar));transition:top .25s ease,height .25s ease}
 body.wa-immersive .wa-stage .wa-frame{top:0;height:100%}
 @media (max-width:900px){.wa-stage .wa-frame{bottom:auto;height:calc(100% - var(--hdr) - var(--bar) - 66px)}body.wa-immersive .wa-stage .wa-frame{height:calc(100% - 66px)}}
+
+/* WhatsApp automation banner: one big clickable block, opens the desk's main page */
+.wab-sec{padding:70px 0;border-block:1px solid var(--line);background:var(--pf-band-bg);scroll-margin-top:68px}
+.wab{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px;align-items:center;padding:clamp(28px,5vw,64px);border-radius:28px;color:#fff;background:radial-gradient(120% 140% at 85% 0%,#3a1c63 0%,#1b0d2e 55%,#120820 100%);box-shadow:0 30px 70px -30px rgba(27,13,46,.7);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.wab:hover{transform:translateY(-3px);box-shadow:0 38px 80px -30px rgba(27,13,46,.85)}
+.wab-link{position:absolute;inset:0;z-index:1;border-radius:inherit}
+.wab-copy,.wab-demo{position:relative;z-index:2;pointer-events:none}
+.wab-row a{pointer-events:auto}
+.wab-tag{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#cdb8ff;font-weight:700}
+.wab h2{margin:14px 0 14px;font-size:clamp(1.9rem,4.4vw,3.2rem);line-height:1.08;font-weight:500;letter-spacing:.01em;color:#fff}
+.wab h2 em{font-style:normal;color:#c9b3ff}
+.wab p{margin:0 0 24px;max-width:46ch;color:rgba(255,255,255,.78);font-size:1.02rem;line-height:1.6}
+.wab-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.wab-cta{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1b0d2e;padding:13px 22px;border-radius:999px;font-weight:700;font-size:.95rem}
+.wab-sec-btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);color:#fff;font-weight:600;font-size:.9rem;text-decoration:none;position:relative;z-index:3}
+.wab-sec-btn:hover{background:rgba(255,255,255,.12)}
+.wab-card{background:#fff;color:#1b0d2e;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
+.wab-head{display:flex;align-items:center;gap:10px;padding-bottom:10px;border-bottom:1px solid #eee}
+.wab-av{width:34px;height:34px;border-radius:10px;background:#1b0d2e;color:#fff;display:grid;place-items:center;font-weight:700;font-size:.78rem}
+.wab-head b{display:block;font-size:.9rem}.wab-head small{color:#6b6478;font-size:.72rem}
+.wab-m{max-width:88%;padding:9px 12px;border-radius:12px;font-size:.84rem;line-height:1.4}
+.wab-m.in{background:#efeaf6;align-self:flex-start}
+.wab-m.out{background:#2a1244;color:#fff;align-self:flex-end}
+.wab-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.wab-chips span{background:rgba(255,255,255,.12);color:#fff;border-radius:999px;padding:7px 14px;font-size:.8rem}
+.wab-chips .wab-visit{background:#fff;color:#1b0d2e;border-radius:12px}
+.wab-visit b{margin-right:6px;color:#6b2fb3}
+@media (max-width:900px){.wab-sec{padding:40px 0}.wab{grid-template-columns:minmax(0,1fr);gap:26px;border-radius:22px}.wab p{max-width:none}}
+@media (max-width:520px){.wab-cta{width:100%;justify-content:center}.wab-sec-btn{flex:1 1 0;justify-content:center}}
+@media (min-width:901px) and (max-width:1240px){.tog.desk-btn{display:none}.bar .nav a{font-size:.84rem}.bar .wa-btn.desk-btn{padding:10px 14px;font-size:.84rem}}
+@media (min-width:901px) and (max-width:1240px){nav{gap:16px;font-size:.84rem}.bar{padding:0 16px;gap:10px}.bar-actions{gap:8px}}

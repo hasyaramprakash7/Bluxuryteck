@@ -516,4 +516,22 @@
   // Live app inside a phone frame: draw it at phone size and scale it to fit the screen
   function fitLive() { document.querySelectorAll(".dev-screen[data-live]").forEach(function (box) { var f = box.querySelector("iframe"); if (!f || !box.clientWidth) return; var base = Number(box.getAttribute("data-live")) || 390, k = box.clientWidth / base; f.style.width = base + "px"; f.style.height = Math.round(box.clientHeight / k) + "px"; f.style.transform = "scale(" + k + ")"; }); }
   fitLive(); window.addEventListener("resize", fitLive); window.addEventListener("load", fitLive);
+  // WhatsApp section: slide the menu and button bar away while the desk site scrolls down, bring them back on scroll up
+  (function () {
+    var stage = document.getElementById("wa-stage"); if (!stage) return;
+    var DESK = "https://bluxury-whatsapp-enterprising.hasya7893828468.workers.dev", lastY = window.scrollY;
+    function atTop() { var r = stage.getBoundingClientRect(); return r.top <= 90 && r.bottom > window.innerHeight * 0.5; }
+    function inView() { var r = stage.getBoundingClientRect(); return r.bottom > 120 && r.top < window.innerHeight - 120; }
+    function set(on) { document.body.classList.toggle("wa-immersive", !!on); }
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY, dy = y - lastY; lastY = y;
+      if (!inView()) { set(false); return; }
+      if (dy > 3 && atTop()) set(true); else if (dy < -3) set(false);
+    }, { passive: true });
+    window.addEventListener("message", function (e) {
+      if (e.origin !== DESK || !e.data || e.data.bluxFrame !== "scroll") return;
+      if (e.data.dy > 3 && atTop()) set(true); else if (e.data.dy < -3) set(false);
+    });
+  })();
+
 })();

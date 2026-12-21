@@ -488,3 +488,13 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 @media (max-width:620px){.wa-bar-in{gap:6px;padding-inline:10px}.wa-bar .btn{flex:1 1 0;min-width:0;padding:9px 8px;font-size:.8rem;justify-content:center}.wa-bar .lg{display:none}.wa-bar .sm{display:inline}}
 .wa-full{--hdr:69px;--bar:58px}.wa-bar-in{height:56px}
 @media (max-width:900px){.wa-full{--hdr:65px}.wa-frame{height:calc(100svh - var(--hdr) - var(--bar) - 66px)}}
+
+/* stage: the desk site fills the screen; menu + button bar slide away while scrolling down, return on scrolling up */
+.wa-stage{position:relative;height:100vh;height:100svh;overflow:hidden}
+.wa-stage .wa-bar{position:absolute;top:var(--hdr);left:0;right:0;height:56px;z-index:30;transition:transform .25s ease;border-block:0;border-bottom:1px solid var(--line)}
+.wa-stage .wa-frame{position:absolute;left:0;right:0;bottom:0;top:calc(var(--hdr) + var(--bar));width:100%;height:auto;min-height:0;transition:top .25s ease}
+body.wa-immersive header{transform:translateY(-110%)}
+body.wa-immersive .wa-stage .wa-bar{transform:translateY(calc(-1 * (var(--hdr) + 70px)))}
+body.wa-immersive .wa-stage .wa-frame{top:0}
+header{transition:transform .25s ease}
+@media (max-width:900px){.wa-stage .wa-frame{bottom:66px;height:auto}}

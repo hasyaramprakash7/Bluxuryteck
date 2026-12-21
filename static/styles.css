@@ -563,3 +563,11 @@ body.wa-immersive .wa-stage .wa-frame{top:0;height:100%}
 .wab-cta{color:#1b0d2e}
 .wab-sign,.wab-sign:hover{background:#7b3fe4;border-color:#7b3fe4;color:#fff}
 .wab-m.out{background:#2a1244}.wab-av{background:#1b0d2e}.wab-visit b{color:#6b2fb3}
+/* full golden B Luxury logo, centred; Sign in in dark */
+.logo-img{height:42px;width:auto}
+@media (max-width:520px){.logo-img{height:32px}}
+.sign-btn,.sign-btn:hover{background:#1b0d2e;border-color:#1b0d2e;color:#fff}.sign-btn:hover{background:#2a1244;border-color:#2a1244}
+.wab-sign,.wab-sign:hover{background:#1b0d2e;border-color:rgba(255,255,255,.55);color:#fff}.wab-sign:hover{background:#2a1244}
+a.pf-nav-btn.sign-btn,a.pf-nav-btn.sign-btn:hover,.wab .wab-sec-btn.wab-sign{background:#1b0d2e;border-color:#1b0d2e;color:#fff}
+a.pf-nav-btn.sign-btn:hover,.wab .wab-sec-btn.wab-sign:hover{background:#2a1244;border-color:#2a1244}
+.wab .wab-sec-btn.wab-sign{border-color:rgba(255,255,255,.55)}

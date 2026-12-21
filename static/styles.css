@@ -453,3 +453,19 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 .dev-cap{order:5}
 .soc-dev .iphone{width:236px}.soc-dev .android{width:186px}
 @media (max-width:520px){.soc-dev .iphone{width:190px}.soc-dev .android{width:160px}}
+
+/* clarity pass: big, side by side, no overlap */
+.wa-band .dev-pair{gap:18px;flex-wrap:wrap;align-items:flex-start}
+.wa-band .dev-pair .back,.wa-band .dev-pair .front{margin:0;transform:none;order:0}
+.wa-band .dev-pair .front{order:0}.wa-band .dev-pair .back{order:1}
+.wa-band .iphone,.wa-band .android{width:min(270px,46%)}
+.wa-band .dev-pair .dev-cap{flex-basis:100%;order:5}
+.wa-band .dev-screen img{padding-top:0}
+.wx{padding-top:26px}.wx-top{font-size:.9rem;padding:10px 12px}.wx-top small{font-size:.7rem}.wx-av{width:30px;height:30px;font-size:.85rem}
+.wx-m{font-size:.82rem;line-height:1.4;padding:8px 10px 4px}.wx-m i{font-size:.62rem}.wx-body{gap:8px;padding:12px 10px}.wx-in span{font-size:.78rem;padding:8px 12px}
+.soc-dev .dev-pair,.soc-dev{justify-content:center}
+.soc-dev .iphone{width:min(318px,92vw)}
+.soc-dev .dev-cap{flex-basis:100%}
+@media (max-width:520px){.wa-band .iphone,.wa-band .android{width:47%}.wx-m{font-size:.62rem}.wx-top{font-size:.68rem}.wx-in span{font-size:.6rem}.wx-m i{font-size:.48rem}.wx-body{gap:5px;padding:8px 6px}}
+.wa-band .wx-m{font-size:.74rem;padding:6px 9px 3px}.wa-band .wx-body{gap:6px;padding:10px 8px}.wa-band .wx{padding-top:24px}
+@media (max-width:620px){.wa-band .dev-pair{flex-direction:column;align-items:center;gap:22px}.wa-band .iphone,.wa-band .android{width:min(280px,82vw)}.wa-band .wx-m{font-size:.8rem}.wa-band .wx-top{font-size:.88rem}.wa-band .wx-in span{font-size:.76rem}.wa-band .wx-m i{font-size:.6rem}.wa-band .wx-body{gap:8px;padding:12px 10px}}

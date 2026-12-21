@@ -498,3 +498,6 @@ body.wa-immersive .wa-stage .wa-bar{transform:translateY(calc(-1 * (var(--hdr) +
 body.wa-immersive .wa-stage .wa-frame{top:0}
 header{transition:transform .25s ease}
 @media (max-width:900px){.wa-stage .wa-frame{bottom:66px;height:auto}}
+.wa-stage .wa-frame{bottom:auto;height:calc(100% - var(--hdr) - var(--bar));transition:top .25s ease,height .25s ease}
+body.wa-immersive .wa-stage .wa-frame{top:0;height:100%}
+@media (max-width:900px){.wa-stage .wa-frame{bottom:auto;height:calc(100% - var(--hdr) - var(--bar) - 66px)}body.wa-immersive .wa-stage .wa-frame{height:calc(100% - 66px)}}

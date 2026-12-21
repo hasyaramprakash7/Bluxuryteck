@@ -584,3 +584,5 @@ html.pv-lock,html.pv-lock body{overflow:hidden}
 .pv-back{justify-self:start;background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:999px;padding:7px 14px;font:inherit;font-weight:600;cursor:pointer}
 .pv-back:hover{background:rgba(255,255,255,.26)}
 .pv-frame{flex:1;width:100%;border:0;background:#fff}
+
+.pv-ext{justify-self:end;color:#cdb8ff;font-size:.72rem;text-decoration:underline;padding-right:8px}

@@ -469,3 +469,10 @@ footer{border-top:1px solid var(--line);padding:56px 24px 36px;color:var(--mut);
 @media (max-width:520px){.wa-band .iphone,.wa-band .android{width:47%}.wx-m{font-size:.62rem}.wx-top{font-size:.68rem}.wx-in span{font-size:.6rem}.wx-m i{font-size:.48rem}.wx-body{gap:5px;padding:8px 6px}}
 .wa-band .wx-m{font-size:.74rem;padding:6px 9px 3px}.wa-band .wx-body{gap:6px;padding:10px 8px}.wa-band .wx{padding-top:24px}
 @media (max-width:620px){.wa-band .dev-pair{flex-direction:column;align-items:center;gap:22px}.wa-band .iphone,.wa-band .android{width:min(280px,82vw)}.wa-band .wx-m{font-size:.8rem}.wa-band .wx-top{font-size:.88rem}.wa-band .wx-in span{font-size:.76rem}.wa-band .wx-m i{font-size:.6rem}.wa-band .wx-body{gap:8px;padding:12px 10px}}
+
+/* WhatsApp section: the real desk website, full width and full screen height */
+.wa-full{border-block:1px solid var(--line);background:var(--pf-band-bg);scroll-margin-top:68px}
+.wa-strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:18px}
+.wa-strip h2{margin:6px 0 0;font-size:clamp(1.25rem,2.4vw,1.7rem)}
+.wa-strip .row{margin:0}
+.wa-frame{display:block;width:100%;height:calc(100vh - 68px);height:calc(100svh - 68px);min-height:520px;border:0;background:#fff}
